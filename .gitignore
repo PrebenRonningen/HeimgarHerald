@@ -154,8 +154,8 @@ mono_crash.*.json
 /Content/Fab/Megascans/*
 
 # Local & Generated Assets
-/Content/__ExternalActors__/Developers/*
-/Content/__ExternalObjects__/Developers/*
+#/Content/__ExternalActors__/Developers/*
+#/Content/__ExternalObjects__/Developers/*
 /Content/Developers/*
 /Content/*/Developers/*
 
