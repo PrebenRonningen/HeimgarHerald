@@ -1,4 +1,4 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
+// Copyright Meteor Games. All Rights Reserved.
 
 #include "HeimgarHerald.h"
 #include "Modules/ModuleManager.h"
