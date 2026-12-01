@@ -200,16 +200,8 @@
 			"Enabled": false
 		},
 		{
-			"Name": "PluginBrowser",
-			"Enabled": false
-		},
-		{
 			"Name": "PluginReferenceViewer",
 			"Enabled": true
-		},
-		{
-			"Name": "PCG",
-			"Enabled": false
 		},
 		{
 			"Name": "ReplayTracks",
@@ -298,15 +290,6 @@
 		{
 			"Name": "DatasmithContent",
 			"Enabled": false
-		},
-		{
-			"Name": "InterchangeEditor",
-			"Enabled": false,
-			"SupportedTargetPlatforms": [
-				"Win64",
-				"Linux",
-				"Mac"
-			]
 		},
 		{
 			"Name": "SpeedTreeImporter",
@@ -449,10 +432,6 @@
 			"Enabled": true
 		},
 		{
-			"Name": "ProceduralVegetationEditor",
-			"Enabled": true
-		},
-		{
 			"Name": "SlateInspectorToolset",
 			"Enabled": true
 		},
@@ -552,6 +531,44 @@
 		{
 			"Name": "CommonUI",
 			"Enabled": true
+		},
+		{
+			"Name": "PCGBiomeCore",
+			"Enabled": true
+		},
+		{
+			"Name": "PCGPrimitives",
+			"Enabled": true
+		},
+		{
+			"Name": "PCGGeometryScriptInterop",
+			"Enabled": true
+		},
+		{
+			"Name": "PCGExternalDataInterop",
+			"Enabled": true
+		},
+		{
+			"Name": "PCGMeshPartitionInterop",
+			"Enabled": true
+		},
+		{
+			"Name": "PCGPrimitives_MeshPartitionInterop",
+			"Enabled": true
+		},
+		{
+			"Name": "UIMaterialLab",
+			"Enabled": false,
+			"MarketplaceURL": "https://www.fab.com/listings/69680f34-e5d2-44e6-b023-f054bbf629eb"
+		},
+		{
+			"Name": "DirectiveUtilities",
+			"Enabled": false,
+			"SupportedTargetPlatforms": [
+				"Win64",
+				"Mac",
+				"Linux"
+			]
 		}
 	],
 	"TargetPlatforms": [
