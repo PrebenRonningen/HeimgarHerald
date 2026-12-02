@@ -7,14 +7,55 @@ public class HeimgarHerald : ModuleRules
 	public HeimgarHerald(ReadOnlyTargetRules Target) : base(Target)
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
-	
-		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput" });
 
-		PrivateDependencyModuleNames.AddRange(new string[] {  });
+		// Project Modules
+		PublicDependencyModuleNames.AddRange(new string[]
+		{
+			"HH_Core",
+			"HH_Utils",
+			"HH_World",
+		});
 
-		// Uncomment if you are using Slate UI
-		// PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });
-		
+		PublicDependencyModuleNames.AddRange(new string[]
+		{
+			"ApplicationCore",
+			"CommonInput",
+			"Core",
+			"CoreUObject",
+			"DeveloperSettings",
+			"Engine",
+			"EnhancedInput",
+			"InputCore",
+			"Niagara",
+			"NaniteBuilder",
+			"NiagaraCore",
+			"NiagaraBlueprintNodes",
+			"ModularGameplay",
+		});
+
+		PrivateDependencyModuleNames.AddRange(new string[]
+		{
+			"CommonUI",
+			"RenderCore",
+			"Slate",
+			"SlateCore",
+			"SlateIM",
+			"SlateIMBlueprint",
+			"SlateIMEngine",
+			"SlateIMInGame",
+			"UMG",
+		});
+
+		if (Target.Type == TargetType.Editor)
+		{
+			PrivateDependencyModuleNames.AddRange(new string[]
+			{
+				"UnrealEd",
+				"UMGEditor",
+				"UMGWidgetPreview",
+			});
+		}
+
 		// Uncomment if you are using online features
 		// PrivateDependencyModuleNames.Add("OnlineSubsystem");
 

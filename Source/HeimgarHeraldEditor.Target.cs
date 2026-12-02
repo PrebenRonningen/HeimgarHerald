@@ -10,6 +10,13 @@ public class HeimgarHeraldEditorTarget : TargetRules
 		Type = TargetType.Editor;
 		DefaultBuildSettings = BuildSettingsVersion.V7;
 		IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_8;
+
 		ExtraModuleNames.Add("HeimgarHerald");
+		ExtraModuleNames.AddRange(new string[]
+		{
+			"HH_Core",
+			"HH_Utils",
+			"HH_World"
+		});
 	}
 }

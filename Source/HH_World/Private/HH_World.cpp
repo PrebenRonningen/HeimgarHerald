@@ -1,0 +1,17 @@
+﻿#include "HH_World.h"
+
+#define LOCTEXT_NAMESPACE "FHH_WorldModule"
+
+void FHH_WorldModule::StartupModule()
+{
+    
+}
+
+void FHH_WorldModule::ShutdownModule()
+{
+    
+}
+
+#undef LOCTEXT_NAMESPACE
+    
+IMPLEMENT_MODULE(FHH_WorldModule, HH_World)

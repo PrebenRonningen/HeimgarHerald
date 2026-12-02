@@ -8,9 +8,40 @@
 			"Name": "HeimgarHerald",
 			"Type": "Runtime",
 			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "HH_Core",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "HH_Utils",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "HH_World",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
 		}
 	],
 	"Plugins": [
+		{
+			"Name": "DynamicCamera",
+			"Enabled": true
+		},
+		{
+			"Name": "FirstPersonTemplates",
+			"Enabled": true
+		},
+		{
+			"Name": "DirectiveUtilities",
+			"Enabled": true
+		},
+		{
+			"Name": "UIMaterialLab",
+			"Enabled": true
+		},
 		{
 			"Name": "ModelingToolsEditorMode",
 			"Enabled": true,
