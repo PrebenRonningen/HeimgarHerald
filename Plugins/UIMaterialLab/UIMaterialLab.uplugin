@@ -1,0 +1,18 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "UI Material Lab - Standalone",
+	"Description": "Epic Games' UI Material Lab Project as a standalone plugin.",
+	"Category": "UI",
+	"CreatedBy": "Epic Games, Plugin by Meteor Games",
+	"CreatedByURL": "https://dev.epicgames.com/community/learning/tutorials/Wz8V/unreal-engine-intuitive-material-building-with-the-ui-material-lab-part-1",
+	"DocsURL": "https://dev.epicgames.com/community/learning/tutorials/pPWY/unreal-engine-intuitive-material-building-with-the-ui-material-lab-part-2",
+	"MarketplaceURL": "https://www.fab.com/listings/69680f34-e5d2-44e6-b023-f054bbf629eb",
+	"SupportURL": "",
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"NoCode": true
+}
