@@ -41,7 +41,7 @@
 		},
 		{
 			"Name": "DirectiveUtilities",
-			"Enabled": false,
+			"Enabled": true,
 			"SupportedTargetPlatforms": [
 				"Win64",
 				"Mac",
