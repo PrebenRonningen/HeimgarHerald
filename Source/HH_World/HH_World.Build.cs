@@ -6,6 +6,10 @@ public class HH_World : ModuleRules
 	{
 		PCHUsage = ModuleRules.PCHUsageMode.UseExplicitOrSharedPCHs;
 
+		ShortName = "Heimgar Herald";
+
+		PublicDefinitions.Add("HH_API=HEIMGARHERALD_API");
+
 		PublicDependencyModuleNames.AddRange(
 			new string[]
 			{
