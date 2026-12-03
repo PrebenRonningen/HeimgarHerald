@@ -12,55 +12,42 @@ public class DynamicCamera : ModuleRules
 		//bUsePrecompiled = false;
 		//PrivatePCHHeaderFile = "Public/DynamicCameraPCH.h";
 
-		PublicIncludePaths.AddRange(
-			new string[]
-			{
-
-			}
-			);
+		PublicIncludePaths.AddRange(new string[]
+		{
+		});
 
 
-		PrivateIncludePaths.AddRange(
-			new string[]
-			{
-
-			}
-			);
+		PrivateIncludePaths.AddRange(new string[]
+		{
+		});
 
 
-		PublicDependencyModuleNames.AddRange(
-			new string[]
-			{
-				"GameplayTags",
-				"ModularGameplay"
-			}
-			);
-			
-		
-		PrivateDependencyModuleNames.AddRange(
-			new string[]
-			{
-				"ApplicationCore",
-				"Core",
-				"CoreUObject",
-				"DeveloperSettings",
-				"Engine",
-				"Slate",
-				"SlateCore",
-				"UMG",
-			}
-			);
-			
-			if (Target.bBuildEditor)
-			{
-				PrivateDependencyModuleNames.Add("UnrealEd");
-			}
+		PublicDependencyModuleNames.AddRange(new string[]
+		{
+			"GameplayTags",
+			"ModularGameplay"
+		});
 
-		DynamicallyLoadedModuleNames.AddRange(
-			new string[]
-			{
 
-			}
-			);
+		PrivateDependencyModuleNames.AddRange(new string[]
+		{
+			"ApplicationCore",
+			"Core",
+			"CoreUObject",
+			"DeveloperSettings",
+			"Engine",
+			"Slate",
+			"SlateCore",
+			"UMG",
+		});
+
+		if (Target.bBuildEditor)
+		{
+			PrivateDependencyModuleNames.Add("UnrealEd");
+		}
+
+		DynamicallyLoadedModuleNames.AddRange(new string[]
+		{
+		});
 	}
 }

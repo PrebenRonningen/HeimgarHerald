@@ -22,24 +22,12 @@
 		{
 			"Name": "DynamicCamera",
 			"Type": "Runtime",
-			"LoadingPhase": "Default",
-			"AdditionalDependencies": [
-				"ModularGameplay"
-			]
-		},
-		{
-			"Name": "DynamicCameraEditor",
-			"Type": "Editor",
-			"LoadingPhase": "PostDefault"
+			"LoadingPhase": "Default"
 		}
 	],
 	"Plugins": [
 		{
 			"Name": "ModularGameplay",
-			"Enabled": true
-		},
-		{
-			"Name": "EditorScriptingUtilities",
 			"Enabled": true
 		}
 	]
