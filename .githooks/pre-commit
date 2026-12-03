@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+dir=$(dirname "$0")
+status=0
+
+# Run every pre-commit check, so all failures are reported in one pass
+for check in check-filenames.sh check-lfs-filesize.sh check-block-commit.sh; do
+    bash "$dir/$check" || status=1
+done
+
+exit "$status"
