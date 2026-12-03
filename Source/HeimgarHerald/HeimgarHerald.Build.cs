@@ -25,6 +25,7 @@ public class HeimgarHerald : ModuleRules
 			"DeveloperSettings",
 			"Engine",
 			"EnhancedInput",
+			"GameplayTags",
 			"InputCore",
 			"Niagara",
 			"NaniteBuilder",
@@ -36,6 +37,8 @@ public class HeimgarHerald : ModuleRules
 		PrivateDependencyModuleNames.AddRange(new string[]
 		{
 			"CommonUI",
+			"Chaos",
+			"PhysicsCore",
 			"RenderCore",
 			"Slate",
 			"SlateCore",
