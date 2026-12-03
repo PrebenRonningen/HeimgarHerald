@@ -20,7 +20,7 @@ class FDelegateHandle;
 struct FViewTargetTransitionParams;
 struct FComponentRequestHandle;
 
-UCLASS(meta = (DisplayName = "C-Beams Player Camera Manager", Category = "C-Beams|Dynamic Camera"))
+UCLASS(meta = (DisplayName = "DC Player Camera Manager", Category = "Dynamic Camera"))
 class DYNAMICCAMERA_API ADC_PlayerCameraManager : public APlayerCameraManager
 {
 	GENERATED_BODY()
@@ -53,11 +53,11 @@ protected:
 
 public:
 
-	UFUNCTION(BlueprintCallable, Category = "C-Beams|Dynamic Camera|Shake")
+	UFUNCTION(BlueprintCallable, Category = "Dynamic Camera|Shake")
 	void SetCameraShakeDriver(const TSubclassOf<UCameraModifier_CameraShake>& InCameraShakeDriverClass);
 
 	// // Temporary function for cam shake MVP/trailer.
-	// UFUNCTION(BlueprintCallable, Category = "C-Beams|Dynamic Camera|Shake")
+	// UFUNCTION(BlueprintCallable, Category = "Dynamic Camera|Shake")
 	// void PlayCameraShake(float DamageAmount, TSubclassOf<UCameraShakeBase> InShakeClass);
 
 	/**
@@ -66,35 +66,35 @@ public:
 	 * @param[in] UDC_Modifier* InNewModifier an instantiated DCModifier object.
 	 * @return \c true if modifier was successfully added to stack, \c false otherwise.
 	 */
-	UFUNCTION(BlueprintCallable, Category = "C-Beams|Dynamic Camera", meta = (DisplayName = "Add Modifier"))
+	UFUNCTION(BlueprintCallable, Category = "Dynamic Camera", meta = (DisplayName = "Add Modifier"))
 	bool AddModifier_Blueprint(UDC_Modifier* InNewModifier);
 	bool AddModifier(UDC_Modifier* InNewModifier);
 
-	UFUNCTION(BlueprintCallable, Category = "C-Beams|Dynamic Camera", meta = (DisplayName = "Remove Modifier"))
+	UFUNCTION(BlueprintCallable, Category = "Dynamic Camera", meta = (DisplayName = "Remove Modifier"))
 	bool RemoveModifier_Blueprint(UDC_Modifier* InModifier, bool bImmediate = false);
 	bool RemoveModifier(const UDC_Modifier* InModifier, bool bImmediate = false);
 
-	UFUNCTION(BlueprintCallable, Category = "C-Beams|Dynamic Camera", meta = (DisplayName = "Add Modifier Stack Data", ReturnDisplayName = "bSuccess"))
+	UFUNCTION(BlueprintCallable, Category = "Dynamic Camera", meta = (DisplayName = "Add Modifier Stack Data", ReturnDisplayName = "bSuccess"))
 	bool AddModifierStackData_Blueprint(UDC_ModifierStackData* InModifierStackData, bool& bOutAllModifierAdded);
 	bool AddModifierStackData(UDC_ModifierStackData* InModifierStackData, bool& bOutAllModifierAdded);
 
-	UFUNCTION(BlueprintCallable, Category = "C-Beams|Dynamic Camera", meta = (DisplayName = "Remove Modifier Stack Data", ReturnDisplayName = "bSuccess"))
+	UFUNCTION(BlueprintCallable, Category = "Dynamic Camera", meta = (DisplayName = "Remove Modifier Stack Data", ReturnDisplayName = "bSuccess"))
 	bool RemoveModifierStackData_Blueprint(UDC_ModifierStackData* InModifierStackData, bool& bOutAllModifiersRemoved, bool bImmidiate = false);
 	bool RemoveModifierStackData(const UDC_ModifierStackData* InModifierStackData, bool& bOutAllModifiersRemoved, bool bImmidiate = false);
 
-	UFUNCTION(BlueprintCallable, Category = "C-Beams|Dynamic Camera", meta = (DisplayName = "Clear All Modifier Stack Data", ReturnDisplayName = "bSuccess"))
+	UFUNCTION(BlueprintCallable, Category = "Dynamic Camera", meta = (DisplayName = "Clear All Modifier Stack Data", ReturnDisplayName = "bSuccess"))
 	bool ClearAllModifierStackData_Blueprint(bool& bOutAllStacksRemoved, bool bImmidiate = true);
 	bool ClearAllModifierStackData(bool& bOutAllStacksRemoved, bool bImmidiate = true);
 
-	UFUNCTION(BlueprintCallable, Category = "C-Beams|Dynamic Camera", meta = (DisplayName = "Set Default Modifier Stack Data", ReturnDisplayName = "bSuccess"))
+	UFUNCTION(BlueprintCallable, Category = "Dynamic Camera", meta = (DisplayName = "Set Default Modifier Stack Data", ReturnDisplayName = "bSuccess"))
 	bool SetDefaultModifierStackData_Blueprint(UDC_ModifierStackData* InNewDefaultModifierStack, bool bReplaceExisting = false);
 	bool SetDefaultModifierStackData(UDC_ModifierStackData* InNewDefaultModifierStack, bool bReplaceExisting = false);
 
-	UFUNCTION(BlueprintCallable, Category = "C-Beams|Dynamic Camera", meta = (DisplayName = "Apply Default Modifier Stack Data", ReturnDisplayName = "bSuccess"))
+	UFUNCTION(BlueprintCallable, Category = "Dynamic Camera", meta = (DisplayName = "Apply Default Modifier Stack Data", ReturnDisplayName = "bSuccess"))
 	bool ApplyDefaultModifierStackData_Blueprint();
 	bool ApplyDefaultModifierStackData();
 
-	UFUNCTION(BlueprintCallable, Category = "C-Beams|Dynamic Camera", meta = (DisplayName = "Get Active Modifier Stack Data", ReturnDisplayName = "Active Modifier Stack Data"))
+	UFUNCTION(BlueprintCallable, Category = "Dynamic Camera", meta = (DisplayName = "Get Active Modifier Stack Data", ReturnDisplayName = "Active Modifier Stack Data"))
 	const UDC_ModifierStackData* GetActiveModifierStackData() const;
 
 protected:
@@ -123,40 +123,40 @@ protected:
 	// // Temporary Property for cam shake MVP/trailer.
 	// // Eventually we'll have a way to apply different shake patterns for different contexts.
 	// // For now, just this one.
-	// UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "C-Beams|Dynamic Camera|Shake")
+	// UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Dynamic Camera|Shake")
 	// TSubclassOf<UCameraShakeBase> DamageShakeClass;
 
 	// // Temporary Property for cam shake MVP/trailer.
 	// // At this upper limit of damage, the shake effect plays at 100%.
 	// // Any damage above this doesn't affect shake magnitude.
-	// UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "C-Beams|Dynamic Camera|Shake")
+	// UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Dynamic Camera|Shake")
 	// float DamageShakeMaxDamage = 100.f;
 
 	// // Temporary Property for cam shake MVP/trailer.
 	// // If DamageAmount is lower than this number * DamageShakeMaxDamage, then there will be no shake.
-	// UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "C-Beams|Dynamic Camera|Shake")
+	// UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Dynamic Camera|Shake")
 	// float DamageShakeMinScale = 0.1f;
 
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "C-Beams|Dynamic Camera", meta = (DisplayName = "Default Modifier Stack", ShowInnerProperties, DisplayAfter = "bAutoApplyDefaultModifierStack"))
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Dynamic Camera", meta = (DisplayName = "Default Modifier Stack", ShowInnerProperties, DisplayAfter = "bAutoApplyDefaultModifierStack"))
 	TObjectPtr<UDC_ModifierStackData> DefaultModifierStackData;
 
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "C-Beams|Dynamic Camera")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Dynamic Camera")
 	TEnumAsByte<EAspectRatioAxisConstraint> AspectRatioConstraint = EAspectRatioAxisConstraint::AspectRatio_MaintainYFOV;
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "C-Beams|Dynamic Camera", meta = (DisplayName = "Active Modifier Stack", ShowInnerProperties))
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Dynamic Camera", meta = (DisplayName = "Active Modifier Stack", ShowInnerProperties))
 	TObjectPtr<UDC_ModifierStackData> ActiveModifierStackData;
 
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "C-Beams|Dynamic Camera")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Dynamic Camera")
 	TArray<UDC_PlayerCameraManagerComponent*> PlayerCameraManagerComponents{};
 
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "C-Beams|Dynamic Camera", meta = (ShowInnerProperties, DisplayAfter = "bAutoApplyDefaultModifierStack"))
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Dynamic Camera", meta = (ShowInnerProperties, DisplayAfter = "bAutoApplyDefaultModifierStack"))
 	uint8 bAutoApplyDefaultModifierStack : 1;
 	
 #if WITH_EDITORONLY_DATA
-	UPROPERTY(EditAnywhere, Category = "C-Beams|Dynamic Camera|Debug", meta = (AllowPrivateAccess = "true", ShowInnerProperties))
+	UPROPERTY(EditAnywhere, Category = "Dynamic Camera|Debug", meta = (AllowPrivateAccess = "true", ShowInnerProperties))
 	TArray<UDC_Modifier*> DebugRuntimeModifierListView{};
 
-	UPROPERTY(EditAnywhere, Category = "C-Beams|Dynamic Camera|Debug", meta = (AllowPrivateAccess = "true"))
+	UPROPERTY(EditAnywhere, Category = "Dynamic Camera|Debug", meta = (AllowPrivateAccess = "true"))
 	bool bViewModifierList = false;
 
 #endif

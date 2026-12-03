@@ -14,7 +14,7 @@ enum EDC_FrustumUpdateReason : uint8;
 
 struct FFramingFrustumData;
 
-UCLASS(HideDropdown, meta = (DisplayName = "Adaptive-Frame Modifier", Category = "Dynamic Camera", ShortTooltop = "ToDo:"))
+UCLASS(HideDropdown, meta = (DisplayName = "DC Adaptive-Frame Modifier", Category = "Dynamic Camera", ShortTooltop = "ToDo:"))
 class DYNAMICCAMERA_API UDC_ModifierAdaptiveFrame : public UDC_Modifier
 {
 	GENERATED_BODY()

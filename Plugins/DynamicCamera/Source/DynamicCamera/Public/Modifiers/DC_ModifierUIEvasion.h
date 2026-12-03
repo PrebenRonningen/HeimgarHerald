@@ -16,8 +16,6 @@ class UWidget;
 
 class FViewport;
 
-//struct FWidgetStateBitfield;
-
 enum class ESlateVisibility : uint8;
 
 USTRUCT()
@@ -101,7 +99,7 @@ struct DYNAMICCAMERA_API FDC_WidgetBoundsUI
 /**
  * @brief Nudges the camera to avoid UI elements obscuring ViewTarget.
  */
-UCLASS(HideDropdown, meta = (DisplayName = "UI Evasion Modifier", Category = "Dynamic Camera"))
+UCLASS(HideDropdown, meta = (DisplayName = "DC UI Evasion Modifier", Category = "Dynamic Camera"))
 class DYNAMICCAMERA_API UDC_ModifierUIEvasion : public UDC_Modifier
 {
 	GENERATED_BODY()

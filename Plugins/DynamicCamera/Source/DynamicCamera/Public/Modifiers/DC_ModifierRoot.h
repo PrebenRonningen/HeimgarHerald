@@ -30,7 +30,7 @@ class USceneComponent;
 * @see ENUM_CLASS_FLAGS(ERotationFlags)
 * @see ENUM_RANGE_BY_COUNT(ERotationFlags, ERotationFlags::Count)
 */
-UENUM(BlueprintType, meta = (DisplayName = "Rotation Flags", Category = "Dynamic Camera", BitFlags, UseEnumValuesAsMaskValuesInEditor = true))
+UENUM(BlueprintType, meta = (DisplayName = "DC Rotation Flags", Category = "Dynamic Camera", BitFlags, UseEnumValuesAsMaskValuesInEditor = true))
 enum class EDC_RotationAxesFlags : uint8
 {
 	None = 0x00 UMETA(Hidden),
@@ -59,7 +59,7 @@ ENUM_RANGE_BY_VALUES(EDC_RotationAxesFlags, EDC_RotationAxesFlags::Roll, EDC_Rot
  * @see EDC_TargetSource
  * @see EDC_RotationAxesFlags
  */
-USTRUCT(BlueprintType, meta = (DisplayName = "Root Modifier Settings", Category = "Dynamic Camera", ShowOnlyInnerProperties))
+USTRUCT(BlueprintType, meta = (DisplayName = "DC Root Modifier Settings", Category = "Dynamic Camera", ShowOnlyInnerProperties))
 struct FDC_ModifierRootSettings
 {
 	GENERATED_BODY()

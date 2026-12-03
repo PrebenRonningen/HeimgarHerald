@@ -11,7 +11,7 @@
 
 class UDC_Modifier;
 
-UCLASS(BlueprintType, meta = (DisplayName = "Modifier Stack Data", Category = "Dynamic Camera"))
+UCLASS(BlueprintType, meta = (DisplayName = "DC Modifier Stack Data", Category = "Dynamic Camera"))
 class DYNAMICCAMERA_API UDC_ModifierStackData : public UDataAsset
 {
 	GENERATED_BODY()

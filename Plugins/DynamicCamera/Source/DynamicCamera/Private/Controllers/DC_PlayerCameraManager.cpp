@@ -291,11 +291,11 @@ bool ADC_PlayerCameraManager::AddModifierStackData(UDC_ModifierStackData* InModi
 
 	bOutAllModifierAdded = ModifiersAdded;
 
-	UE_CLOG(!bOutAllModifierAdded, DCLogCameraManager, Warning, TEXT("%s called - One or more Modifiers in %s failed to be added."), ANSI_TO_TCHAR(__FUNCTION__), *GetNameSafe(InModifierStackData));
+	UE_CLOG(!bOutAllModifierAdded, LogDCCameraManager, Warning, TEXT("%s called - One or more Modifiers in %s failed to be added."), ANSI_TO_TCHAR(__FUNCTION__), *GetNameSafe(InModifierStackData));
 
 	ActiveModifierStackData = InModifierStackData;
 
-	UE_LOG(DCLogCameraManager, Display, TEXT("%s called - ModifiersStackData(%s) assigned to Active Modifier Stack."), ANSI_TO_TCHAR(__FUNCTION__), *GetNameSafe(InModifierStackData));
+	UE_LOG(LogDCCameraManager, Display, TEXT("%s called - ModifiersStackData(%s) assigned to Active Modifier Stack."), ANSI_TO_TCHAR(__FUNCTION__), *GetNameSafe(InModifierStackData));
 
 	bResult = ModifiersAdded;
 #if WITH_EDITOR
@@ -427,7 +427,7 @@ bool ADC_PlayerCameraManager::ApplyDefaultModifierStackData()
 	}
 	else
 	{
-		UE_LOG(DCLogCameraManager, Display, TEXT("No `Camera Shake Driver Class` has been set in %s(Default Modifier Stack Data) for %s(Player Camera Manager)"), *GetFNameSafe(DefaultModifierStackData).ToString(), *GetFNameSafe(this).ToString());
+		UE_LOG(LogDCCameraManager, Display, TEXT("No `Camera Shake Driver Class` has been set in %s(Default Modifier Stack Data) for %s(Player Camera Manager)"), *GetFNameSafe(DefaultModifierStackData).ToString(), *GetFNameSafe(this).ToString());
 	}
 
 	if(DefaultModifierStackData->ModifierStack.IsEmpty())

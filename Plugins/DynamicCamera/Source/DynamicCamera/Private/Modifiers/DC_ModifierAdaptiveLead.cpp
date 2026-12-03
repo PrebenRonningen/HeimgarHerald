@@ -151,7 +151,7 @@ void UDC_ModifierAdaptiveLead::UpdateTargetOnEnable()
 		*
 		* @note FVector{NAN} is accounted for in ::GetViewTargetVelocity
 		*/
-		UE_LOG(DCLogModifier, Error, TEXT("UDC_ModifierAdaptiveLead::EnableModifier() called outside of TG_PrePhysics, Current TickGroup : %s"), *UEnum::GetValueAsString(CurrentTickGroup));
+		UE_LOG(LogDCModifier, Error, TEXT("UDC_ModifierAdaptiveLead::EnableModifier() called outside of TG_PrePhysics, Current TickGroup : %s"), *UEnum::GetValueAsString(CurrentTickGroup));
 		PreviousLocation.Reset();
 
 		return;

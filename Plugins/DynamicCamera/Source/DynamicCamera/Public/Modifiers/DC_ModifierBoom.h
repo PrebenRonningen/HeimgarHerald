@@ -13,7 +13,7 @@
 
 enum class EDC_InterpolationType : uint8;
 
-USTRUCT(BlueprintType, meta = (DisplayName = "Boom Modifier Settings", Category = "Dynamic Camera", ShowOnlyInnerProperties))
+USTRUCT(BlueprintType, meta = (DisplayName = "DC Boom Modifier Settings", Category = "Dynamic Camera", ShowOnlyInnerProperties))
 struct FDC_ModifierBoomSettings
 {
 	GENERATED_BODY();

@@ -14,7 +14,7 @@ struct DYNAMICCAMERA_API FDC_ModifierTableRow : public FTableRowBase
 
 };
 
-USTRUCT(BlueprintType, meta = (DisplayName = "Modifier Stack Table Row", Category = "Dynamic Camera"))
+USTRUCT(BlueprintType, meta = (DisplayName = "DC Modifier Stack Table Row", Category = "Dynamic Camera"))
 struct DYNAMICCAMERA_API FDC_ModifierStackTableRow : public FTableRowBase
 {
 	GENERATED_BODY()

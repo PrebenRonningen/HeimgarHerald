@@ -5,7 +5,7 @@
 #include "UObject/UObjectGlobals.h"
 
 // General
-UENUM(BlueprintType, meta = (DisplayName = "Interpolation Type", Category = "Dynamic Camera"))
+UENUM(BlueprintType, meta = (DisplayName = "DC Interpolation Type", Category = "Dynamic Camera"))
 enum class EDC_InterpolationType : uint8
 {
 	None		UMETA(DisplayName = "None"),
@@ -57,7 +57,7 @@ enum class EDC_ValidationNodePins : uint8
  * @see FDC_ModifierRootSettings
  * @see ENUM_RANGE_BY_COUNT(EDC_TargetSource, EDC_TargetSource::Count)
  */
-UENUM(BlueprintType, meta = (DisplayName = "Target Source Mode", Category = "Dynamic Camera"))
+UENUM(BlueprintType, meta = (DisplayName = "DC Target Source Mode", Category = "Dynamic Camera"))
 enum class EDC_TargetSource : uint8
 {
 	/** Use the ViewTarget's Location and Rotation. */
@@ -80,7 +80,7 @@ enum class EDC_TargetSource : uint8
 ENUM_RANGE_BY_COUNT(EDC_TargetSource, EDC_TargetSource::Count);
 
 // Adaptive Framing
-UENUM(BlueprintType, meta = (DisplayName = "Frame Target Priority", Category = "Dynamic Camera"))
+UENUM(BlueprintType, meta = (DisplayName = "DC Frame Target Priority", Category = "Dynamic Camera"))
 enum class EDC_FrameTargetPriority : uint8
 {
 	None		UMETA(DisplayName = "None"),

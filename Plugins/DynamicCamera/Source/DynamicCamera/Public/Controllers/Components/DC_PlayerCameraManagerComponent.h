@@ -19,7 +19,7 @@ namespace DyncamicCamera
 }
 
 
-UCLASS(Blueprintable, BlueprintType, Within=PlayerCameraManager, meta = (BlueprintSpawnableComponent, DisplayName = "Player Camera Manager Component", Category = "Dynamic Camera"))
+UCLASS(Blueprintable, BlueprintType, Within=PlayerCameraManager, meta = (BlueprintSpawnableComponent, DisplayName = "DC Player Camera Manager Component", Category = "Dynamic Camera"))
 class DYNAMICCAMERA_API UDC_PlayerCameraManagerComponent : public UGameFrameworkComponent
 {
 	GENERATED_BODY()

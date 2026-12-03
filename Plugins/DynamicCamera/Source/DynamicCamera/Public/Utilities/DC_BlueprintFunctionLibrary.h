@@ -13,7 +13,7 @@
 class APlayerCameraManager;
 class APlayerController;
 
-UCLASS(meta = (DisplayName = "Controller Blueprint Library", Category = "Dynamic Camera"))
+UCLASS(meta = (DisplayName = "DC Controller Blueprint Library", Category = "Dynamic Camera"))
 class DYNAMICCAMERA_API UDC_ControllerUtils : public UBlueprintFunctionLibrary
 {
 	GENERATED_BODY()
@@ -28,7 +28,7 @@ public:
 
 };
 
-UCLASS(meta = (DisplayName = "Modifier Blueprint Library", Category = "Dynamic Camera"))
+UCLASS(meta = (DisplayName = "DC Modifier Blueprint Library", Category = "Dynamic Camera"))
 class DYNAMICCAMERA_API UDC_ModifierUtils : public UBlueprintFunctionLibrary
 {
 	GENERATED_BODY()
@@ -49,7 +49,7 @@ enum class EDC_InterpolationType : uint8;
  * @todo Reconsider implementation of Interpolation.
  * @todo Remove raw binary values/entries -> Replace with enum bitmask for named flags
  */
-UCLASS(meta = (DisplayName = "Interpolation Blueprint Library", Category = "Dynamic Camera"))
+UCLASS(meta = (DisplayName = "DC Interpolation Blueprint Library", Category = "Dynamic Camera"))
 class DYNAMICCAMERA_API UDC_InterpUtils : public UBlueprintFunctionLibrary
 {
 	GENERATED_BODY()
@@ -93,13 +93,13 @@ public:
 
 			Curve = InCurve;
 
-			UE_LOG(DCLogUtils, Verbose, TEXT("Provided Curve Has any Data: \"%s\"."), Curve->HasAnyData() ? TEXT("TRUE") : TEXT("FALSE"));
+			UE_LOG(LogDCUtils, Verbose, TEXT("Provided Curve Has any Data: \"%s\"."), Curve->HasAnyData() ? TEXT("TRUE") : TEXT("FALSE"));
 
 			ValidCurveRanges = true;
 			ValidCurveRanges &= !CheckCurveRange(CurveTimeInterval, *Curve, EDC_CurveRangeType::Time);
 			ValidCurveRanges &= !CheckCurveRange(CurveValueInterval, *Curve, EDC_CurveRangeType::Value);
 
-			UE_LOG(DCLogUtils, Verbose, TEXT("Curve Ranges: %s"), ValidCurveRanges ? TEXT("Valid") : TEXT("Invalid"));
+			UE_LOG(LogDCUtils, Verbose, TEXT("Curve Ranges: %s"), ValidCurveRanges ? TEXT("Valid") : TEXT("Invalid"));
 		}
 
 		struct FDC_ProcessedData

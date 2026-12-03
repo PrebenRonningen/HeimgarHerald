@@ -9,7 +9,7 @@
 #include "DC_Modifier.h"
 #include "DC_ModifierFOV.generated.h"
 
-USTRUCT(BlueprintType, meta = (DisplayName = "FOV Modifier Settings", Category = "Dynamic Camera", ShowOnlyInnerProperties))
+USTRUCT(BlueprintType, meta = (DisplayName = "DC FOV Modifier Settings", Category = "Dynamic Camera", ShowOnlyInnerProperties))
 struct FDC_ModifierFOVSettings
 {
 	GENERATED_BODY()

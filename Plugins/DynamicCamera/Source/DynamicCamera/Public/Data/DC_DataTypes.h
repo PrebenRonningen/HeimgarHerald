@@ -10,7 +10,7 @@
 #include "DC_Enums.h"
 #include "DC_DataTypes.generated.h"
 
-USTRUCT(BlueprintType, meta = (DisplayName = "Frame Margin Config", Category = "Dynamic Camera", ShowOnlyInnerProperties))
+USTRUCT(BlueprintType, meta = (DisplayName = "DC Frame Margin Config", Category = "Dynamic Camera", ShowOnlyInnerProperties))
 struct DYNAMICCAMERA_API FDC_FrameMargin
 {
 	GENERATED_BODY()
@@ -26,7 +26,7 @@ struct DYNAMICCAMERA_API FDC_FrameMargin
 
 };
 
-USTRUCT(BlueprintType, meta = (DisplayName = "Frame Target Config", Category = "Dynamic Camera", ShowOnlyInnerProperties))
+USTRUCT(BlueprintType, meta = (DisplayName = "DC Frame Target Config", Category = "Dynamic Camera", ShowOnlyInnerProperties))
 struct DYNAMICCAMERA_API FDC_FrameTargetConfig
 {
 	GENERATED_BODY()

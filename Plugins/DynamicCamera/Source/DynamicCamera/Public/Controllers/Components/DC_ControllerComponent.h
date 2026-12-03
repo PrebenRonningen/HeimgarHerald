@@ -9,7 +9,7 @@
 #include "Components/ControllerComponent.h"
 #include "DC_ControllerComponent.generated.h"
 
-UCLASS(Blueprintable, meta = (BlueprintSpawnableComponent, DisplayName = "Controller Component", Category = "Dynamic Camera"))
+UCLASS(Blueprintable, meta = (BlueprintSpawnableComponent, DisplayName = "DC Controller Component", Category = "Dynamic Camera"))
 class DYNAMICCAMERA_API UDC_ControllerComponent : public UControllerComponent
 {
 	GENERATED_BODY()

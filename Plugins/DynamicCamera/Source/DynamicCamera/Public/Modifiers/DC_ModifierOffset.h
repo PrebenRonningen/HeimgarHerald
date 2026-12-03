@@ -9,7 +9,7 @@
 #include "DC_Modifier.h"
 #include "DC_ModifierOffset.generated.h"
 
-USTRUCT(BlueprintType, meta = (DisplayName = "Offset Modifier Settings", Category = "Dynamic Camera", ShowOnlyInnerProperties))
+USTRUCT(BlueprintType, meta = (DisplayName = "DC Offset Modifier Settings", Category = "Dynamic Camera", ShowOnlyInnerProperties))
 struct FDC_ModifierOffsetSettings
 {
 	GENERATED_BODY()

@@ -382,7 +382,7 @@ bool UDC_InterpUtils::CheckCurveRange(TInterval<double>& InInterval, const FRich
 
 	const TCHAR* Label = (InType == EDC_CurveRangeType::Time) ? TEXT("Time") : TEXT("Value");
 
-	UE_LOG(DCLogUtils, Verbose, TEXT("Curve-%s-Range = (Min: %f, Max: %f)"), Label, InInterval.Min, InInterval.Max);
+	UE_LOG(LogDCUtils, Verbose, TEXT("Curve-%s-Range = (Min: %f, Max: %f)"), Label, InInterval.Min, InInterval.Max);
 
 	return ConditionalLog(InInterval, Label);
 }
@@ -406,7 +406,7 @@ bool UDC_InterpUtils::CheckIntervalValidity(const TInterval<double>& InInterval,
 		(bFlags & ECurveStateFlag::NOTCONTAINED) == ECurveStateFlag::NOTCONTAINED ? TEXT("false") : TEXT("true")));
 
 	
-	UE_CLOG((bFlags & ECurveStateFlag::REASON) != ECurveStateFlag::NONE, DCLogUtils, Warning, TEXT("%s"), *LogMessage);
+	UE_CLOG((bFlags & ECurveStateFlag::REASON) != ECurveStateFlag::NONE, LogDCUtils, Warning, TEXT("%s"), *LogMessage);
 
 	const FString IntervalRangeMessage = FString::Printf(TEXT("%s%s%s%s%s"),
 		(bFlags & ECurveStateFlag::REASON) == ECurveStateFlag::REASON ?
@@ -421,7 +421,7 @@ bool UDC_InterpUtils::CheckIntervalValidity(const TInterval<double>& InInterval,
 		*FString::Printf(TEXT("\n | ((Current > Max) || (Current < Min))\n | ((%f > %f) || (%f < %f))."),
 			InCurrent, InInterval.Max, InCurrent, InInterval.Min) : TEXT("OutsideInterval"));
 
-	UE_CLOG((bFlags & ECurveStateFlag::REASON) != ECurveStateFlag::NONE, DCLogUtils, Warning, TEXT("%s"), *IntervalRangeMessage);
+	UE_CLOG((bFlags & ECurveStateFlag::REASON) != ECurveStateFlag::NONE, LogDCUtils, Warning, TEXT("%s"), *IntervalRangeMessage);
 
 	return (bFlags & ECurveStateFlag::VALID) != ECurveStateFlag::NONE;
 }
@@ -442,7 +442,7 @@ bool UDC_InterpUtils::ConditionalLog(const TInterval<double>& InInterval, const 
 		(bFlags & ECurveStateFlag::FINITEINTERVAL) == ECurveStateFlag::FINITEINTERVAL ? TEXT("Finite") : TEXT("NAN/INF"),
 		(bFlags & ECurveStateFlag::FINITEINTERVAL) == ECurveStateFlag::FINITEINTERVAL ? TEXT("") : *FString::Printf(TEXT(" Range: %f."), InInterval.Size()));
 
-	UE_CLOG((bFlags & ECurveStateFlag::VALID) != ECurveStateFlag::VALID, DCLogUtils, Warning, TEXT("%s"), *LogMessage);
+	UE_CLOG((bFlags & ECurveStateFlag::VALID) != ECurveStateFlag::VALID, LogDCUtils, Warning, TEXT("%s"), *LogMessage);
 	
 	return (bFlags & ECurveStateFlag::VALID) != ECurveStateFlag::VALID;
 }

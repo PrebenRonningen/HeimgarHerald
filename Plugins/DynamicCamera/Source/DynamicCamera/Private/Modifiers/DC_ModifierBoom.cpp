@@ -65,7 +65,6 @@ void UDC_ModifierBoom::ModifyCamera(float DeltaTime, FVector ViewLocation, FRota
 	NewViewRotation = FQuat::Slerp(ViewRotation.Quaternion(), NewRotation.Quaternion(), Alpha).Rotator();
 }
 
-
 #pragma region Setters and Getters
 
 #pragma region Setters
@@ -86,10 +85,9 @@ void UDC_ModifierBoom::SetTargetDistance(double InTargetDistance)
 void UDC_ModifierBoom::SetCurrentDistance(double InDistance, bool InIsTarget)
 {
 	Settings.SetCurrentDistance(InDistance);
-	if(InIsTarget)
-	{
-		SetTargetDistance(Settings.GetCurrentDistance());
-	}
+	if(!InIsTarget) return;
+
+	SetTargetDistance(Settings.GetCurrentDistance());
 }
 
 void UDC_ModifierBoom::SetUseInterpolation(bool InUseInterpolation)

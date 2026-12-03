@@ -7,7 +7,7 @@
 #include "DC_Modifier.h"
 #include "DC_ModifierCenterShift.generated.h"
 
-USTRUCT(BlueprintType, meta = (DisplayName = "Center-Shift Modifier Settings", Category = "Dynamic Camera", ShowOnlyInnerProperties))
+USTRUCT(BlueprintType, meta = (DisplayName = "DC Center-Shift Modifier Settings", Category = "Dynamic Camera", ShowOnlyInnerProperties))
 struct FDC_ModifierCenterShiftSettings
 {
 	GENERATED_BODY()

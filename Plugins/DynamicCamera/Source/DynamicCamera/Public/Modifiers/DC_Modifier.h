@@ -11,7 +11,7 @@
  * @class   UDC_Modifier DC_Modifier.h "Modifiers/DC_Modifier.h"
  * @brief   DC_Modifier the Dynamic Camera's plank slate base Camera Modifier class that is intended to be extended by either C++ or Blueprint for custombe Camera Modifier behaviour.
  */
-UCLASS(HideDropdown, BlueprintType, Blueprintable, meta = (DisplayName = "Modifier", Category = "Dynamic Camera"))
+UCLASS(HideDropdown, BlueprintType, Blueprintable, meta = (DisplayName = "DC Modifier", Category = "Dynamic Camera"))
 class DYNAMICCAMERA_API UDC_Modifier : public UDC_BaseModifier
 {
 	GENERATED_BODY()

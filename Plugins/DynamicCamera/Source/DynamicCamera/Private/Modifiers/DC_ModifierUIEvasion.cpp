@@ -1,6 +1,5 @@
 // Copyright Meteor Games. All Rights Reserved.
 
-
 #include "Modifiers/DC_ModifierUIEvasion.h"
 
 #include "DisplayDebugHelpers.h"
@@ -67,7 +66,7 @@ static bool DeprojectScreenToWorld(APlayerController const* Player, const FVecto
 
 static FVector DeprojectToWorldPlane(const FVector& InPos, const FVector& InDir)
 {
-	return InPos + ((InPos.Z/-InDir.Z)*InDir);
+	return InPos + ((InPos.Z / -InDir.Z) * InDir);
 }
 
 static FBoxSphereBounds ComputeTargetBoundingBox(const AActor* TargetActor, double BoundsPadding)
@@ -116,25 +115,25 @@ static bool IsFiltered(UDC_ModifierUIEvasion* FilterModifier, const UWidget* InW
 
 static bool IsVisibleForPaint(const UWidget* InWidget)
 {
-	if(!IsValid(InWidget)) return false;
+	if (!IsValid(InWidget)) return false;
 
-	if(!InWidget->GetIsEnabled()) return false;
-	if(!InWidget->IsVisible()) return false;
-	if(!InWidget->IsRendered()) return false;
-	if(FMath::IsNearlyZero(InWidget->GetRenderOpacity(), 0.01)) return false;
+	if (!InWidget->GetIsEnabled()) return false;
+	if (!InWidget->IsVisible()) return false;
+	if (!InWidget->IsRendered()) return false;
+	if (FMath::IsNearlyZero(InWidget->GetRenderOpacity(), 0.01)) return false;
 
 	const ESlateVisibility Visibility = InWidget->GetVisibility();
-	if(Visibility == ESlateVisibility::Collapsed || Visibility == ESlateVisibility::Hidden) return false;
+	if (Visibility == ESlateVisibility::Collapsed || Visibility == ESlateVisibility::Hidden) return false;
 
 	const FGeometry& Geometry = InWidget->GetCachedGeometry();
 	const FVector2D LocalSize = Geometry.GetLocalSize();
 
-	if(LocalSize.IsNearlyZero()) return false;
+	if (LocalSize.IsNearlyZero()) return false;
 
 	return true;
 }
 
-static void TryBindToOnSceneViewportResize(UDC_ModifierUIEvasion* InObject, void(UDC_ModifierUIEvasion::* InFunc)(FVector2D InSize))
+static void TryBindToOnSceneViewportResize(UDC_ModifierUIEvasion* InObject, void (UDC_ModifierUIEvasion::*InFunc)(FVector2D InSize))
 {
 	if (!IsValid(InObject)) return;
 	if (!InFunc) return;
@@ -156,15 +155,15 @@ static void TryBindToOnSceneViewportResize(UDC_ModifierUIEvasion* InObject, void
 	SceneViewport->SetOnSceneViewportResizeDel(Delegate);
 }
 
-static void TryBindToOnViewportResize(UDC_ModifierUIEvasion* InObject, void(UDC_ModifierUIEvasion::* InFunc)(FViewport* InViewport, uint32 InValue), FDelegateHandle& InHandle, bool bInUnbind = false)
+static void TryBindToOnViewportResize(UDC_ModifierUIEvasion* InObject, void (UDC_ModifierUIEvasion::*InFunc)(FViewport* InViewport, uint32 InValue), FDelegateHandle& InHandle, bool bInUnbind = false)
 {
-	if(InHandle.IsValid())
+	if (InHandle.IsValid())
 	{
 		FViewport::ViewportResizedEvent.Remove(InHandle);
 		InHandle.Reset();
 	}
 
-	if(!bInUnbind && InFunc && InObject)
+	if (!bInUnbind && InFunc && InObject)
 	{
 		InHandle = FViewport::ViewportResizedEvent.AddUObject(InObject, InFunc);
 	}
@@ -174,7 +173,7 @@ static void TryBindToOnViewportResize(UDC_ModifierUIEvasion* InObject, void(UDC_
 
 FDC_TrackedWidgetState::FDC_TrackedWidgetState(const UWidget* InWidget)
 {
-	if(const UWidgetStateSettings* wss = UWidgetStateSettings::Get())
+	if (const UWidgetStateSettings* wss = UWidgetStateSettings::Get())
 	{
 		StateBitfield = wss->GetInitialRegistrationBitfield(InWidget);
 	}
@@ -220,7 +219,7 @@ void UDC_ModifierUIEvasion::EnableModifier()
 	TryBindToOnSceneViewportResize(this, &ThisClass::OnSceneViewportResize);
 	TryBindToOnViewportResize(this, &ThisClass::OnViewportResize, ViewportResizeHandle);
 
-	if(UGameViewportSubsystem* GameViewportSubsystem = UGameViewportSubsystem::Get())
+	if (UGameViewportSubsystem* GameViewportSubsystem = UGameViewportSubsystem::Get())
 	{
 		// subscribe to UGameViewportSubsystem for widgets being added and removed
 		GameViewportSubsystem->OnWidgetAdded.Remove(WidgetAddedHandle);
@@ -237,14 +236,14 @@ void UDC_ModifierUIEvasion::DisableModifier(bool bImmediate)
 {
 	Super::DisableModifier(bImmediate);
 	// only unsubscribe when completely disabled
-	if(bPendingDisable) return;
+	if (bPendingDisable) return;
 
-	if(UGameViewportSubsystem::Get()->OnWidgetRemoved.IsBoundToObject(this))
+	if (UGameViewportSubsystem::Get()->OnWidgetRemoved.IsBoundToObject(this))
 	{
 		UGameViewportSubsystem::Get()->OnWidgetRemoved.Remove(WidgetRemovedHandle);
 	}
 
-	if(UGameViewportSubsystem::Get()->OnWidgetAdded.IsBoundToObject(this))
+	if (UGameViewportSubsystem::Get()->OnWidgetAdded.IsBoundToObject(this))
 	{
 		UGameViewportSubsystem::Get()->OnWidgetAdded.Remove(WidgetAddedHandle);
 	}
@@ -261,14 +260,14 @@ void UDC_ModifierUIEvasion::BeginDestroy()
 	FTSTicker::GetCoreTicker().RemoveTicker(RepeatingUIClearHandle);
 	RepeatingUIClearHandle.Reset();
 
-	if(UGameViewportSubsystem* GameViewportSubsystem = UGameViewportSubsystem::Get())
+	if (UGameViewportSubsystem* GameViewportSubsystem = UGameViewportSubsystem::Get())
 	{
-		if(GameViewportSubsystem->OnWidgetRemoved.IsBoundToObject(this))
+		if (GameViewportSubsystem->OnWidgetRemoved.IsBoundToObject(this))
 		{
 			GameViewportSubsystem->OnWidgetRemoved.Remove(WidgetRemovedHandle);
 		}
 
-		if(GameViewportSubsystem->OnWidgetAdded.IsBoundToObject(this))
+		if (GameViewportSubsystem->OnWidgetAdded.IsBoundToObject(this))
 		{
 			GameViewportSubsystem->OnWidgetAdded.Remove(WidgetAddedHandle);
 		}
@@ -298,29 +297,29 @@ void UDC_ModifierUIEvasion::OnViewportResize(FViewport* InViewport, uint32 InVal
 {
 	const double GameWindowDesctopScale = UDC_ModifierUtils::GetDesktopScaleForGameWindow();
 	const FInt32Point ViewportSizeXY = InViewport->GetSizeXY();
-	PreviousViewportSize = (FVector2D(ViewportSizeXY) / GameWindowDesctopScale).IntPoint() ;
+	PreviousViewportSize = (FVector2D(ViewportSizeXY) / GameWindowDesctopScale).IntPoint();
 
 	DelayUIClear();
 }
 
 void UDC_ModifierUIEvasion::OnWidgetStateChanged(UWidget* InWidget, const FWidgetStateBitfield& InStateBitfield)
 {
-	if(!InWidget || !this) return;
+	if (!InWidget || !this) return;
 	static const FWidgetStateBitfield MaskDisabled(TEXT("Disabled"));
 	//	FWidgetStateBitfield Disabled{}; Disabled.SetBinaryState(UWidgetDisabledStateRegistration::Bit, true);
 
 	FDC_TrackedWidgetState* State = TrackedWidget.Find(InWidget);
-	if(!State) return;
+	if (!State) return;
 
 	// if ~previouslyState & newState to filters only changed bits, if result & mask != 0, State has changed.
 	// Prev: 1001, New: &1101, Mask: 0100
 	// ~Prev & New : 0110 & 1101 -> Result: 0100
 	// Result & Mask : 0100 & 0100 -> 0100 != 0
-	if(((~State->StateBitfield).Intersect(InStateBitfield)).Intersect(MaskDisabled))
+	if (((~State->StateBitfield).Intersect(InStateBitfield)).Intersect(MaskDisabled))
 	{
 		// State we look for changed
 		// Improve to only change it's coresponding Widget
-		if(IsDisabled()) return;
+		if (IsDisabled()) return;
 		DelayUIClear();
 	}
 
@@ -331,12 +330,12 @@ void UDC_ModifierUIEvasion::OnWidgetStateChanged(UWidget* InWidget, const FWidge
 
 void UDC_ModifierUIEvasion::RegisterWidgetListener(UWidget* InWidget)
 {
-	if(!WidgetStateChangedHandle.IsBoundToObject(this))
+	if (!WidgetStateChangedHandle.IsBoundToObject(this))
 	{
 		WidgetStateChangedHandle = UWidget::FOnWidgetStateBroadcast::FDelegate::CreateUObject(this, &UDC_ModifierUIEvasion::OnWidgetStateChanged);
 	}
 
-	if(!TrackedWidget.Contains(InWidget))
+	if (!TrackedWidget.Contains(InWidget))
 	{
 		TrackedWidget.Add(InWidget, FDC_TrackedWidgetState{InWidget});
 
@@ -348,22 +347,22 @@ void UDC_ModifierUIEvasion::DelayUIClear()
 {
 	// This somehow started the ticker when the Editor startedup
 	// Added a lot of checks.
-	if(!IsDisabled() && !bIsDormant && GetWorld() && GetWorld()->GetBegunPlay())
+	if (!IsDisabled() && !bIsDormant && GetWorld() && GetWorld()->GetBegunPlay())
 	{
 		const bool bSameObject = RepeatingUIClearHandle.HasSameObject(this);
-		if(!bSameObject)
+		if (!bSameObject)
 		{
 			DelayGrowthWait = DelayUIClearTime;
 		}
 
-		if(RepeatingUIClearHandle.IsValid())
+		if (RepeatingUIClearHandle.IsValid())
 		{
 			FTSTicker::GetCoreTicker().RemoveTicker(RepeatingUIClearHandle);
 			RepeatingUIClearHandle.Reset();
 		}
 
 		DelayGrowthWait = DelayUIClearTime;
-		RepeatingUIClearHandle = 
+		RepeatingUIClearHandle =
 			FTSTicker::GetCoreTicker().AddTicker(TEXT("UDC_ModifierUIEvasion"), DelayGrowthWait, [&](float) -> bool
 			{
 				DelayGrowthWait += DelayUIClearTime / 10;
@@ -376,10 +375,11 @@ void UDC_ModifierUIEvasion::DelayUIClear()
 void UDC_ModifierUIEvasion::PrintDebugPrune(const TArrayView<FDC_WidgetBoundsUI>& InContainer, const FBox2D& InViewportRect) const
 {
 	static bool bPrint = true;
-	if(bPrint && !IsDisabled() && InContainer.Num() > 70)
+	if (bPrint && !IsDisabled() && InContainer.Num() > 70)
 	{
 		bPrint = false;
-		TMap<FDC_WidgetBoundsUI*, TArray<FDC_WidgetBoundsUI*>> DiscardBucket{}; DiscardBucket.Reserve(InContainer.Num());
+		TMap<FDC_WidgetBoundsUI*, TArray<FDC_WidgetBoundsUI*>> DiscardBucket{};
+		DiscardBucket.Reserve(InContainer.Num());
 		FString TestPair{};
 
 		auto ResultStr = [](const bool& bResult)-> FString
@@ -387,11 +387,11 @@ void UDC_ModifierUIEvasion::PrintDebugPrune(const TArrayView<FDC_WidgetBoundsUI>
 			return (bResult) ? TEXT("True") : TEXT("False");
 		};
 
-		UE_LOG(DCLogModifier, Warning, TEXT("===== Prun Comp ====="));
-		UE_LOG(DCLogModifier, Warning, TEXT("===== START START START ====="));
-		for(int32 i = 0; i < InContainer.Num(); ++i)
+		UE_LOG(LogDCModifier, Warning, TEXT("===== Prun Comp ====="));
+		UE_LOG(LogDCModifier, Warning, TEXT("===== START START START ====="));
+		for (int32 i = 0; i < InContainer.Num(); ++i)
 		{
-			if(!InContainer.IsValidIndex(i) || InContainer[i].bIsRoot)
+			if (!InContainer.IsValidIndex(i) || InContainer[i].bIsRoot)
 			{
 				continue;
 			}
@@ -401,10 +401,10 @@ void UDC_ModifierUIEvasion::PrintDebugPrune(const TArrayView<FDC_WidgetBoundsUI>
 			TestPair = (i % 2 == 0) ? TEXT("A") : TEXT("B");
 			const bool bTestInVP = InViewportRect.IsInside(TestBounds);
 
-			UE_LOG(DCLogModifier, Warning, TEXT("%s - TestWidget %s | Bounds %s | Area %f | Root %s | InVP %s"), *TestPair, *GetNameSafe(TestWidget.Widget), *TestBounds.ToString(), TestArea, *GetNameSafe(TestWidget.RootWidget), *ResultStr(bTestInVP));
-			for(int32 j = i + 1; j < InContainer.Num(); ++j)
+			UE_LOG(LogDCModifier, Warning, TEXT("%s - TestWidget %s | Bounds %s | Area %f | Root %s | InVP %s"), *TestPair, *GetNameSafe(TestWidget.Widget), *TestBounds.ToString(), TestArea, *GetNameSafe(TestWidget.RootWidget), *ResultStr(bTestInVP));
+			for (int32 j = i + 1; j < InContainer.Num(); ++j)
 			{
-				if(!InContainer.IsValidIndex(j) || InContainer[j].bIsRoot)
+				if (!InContainer.IsValidIndex(j) || InContainer[j].bIsRoot)
 				{
 					continue;
 				}
@@ -412,7 +412,7 @@ void UDC_ModifierUIEvasion::PrintDebugPrune(const TArrayView<FDC_WidgetBoundsUI>
 				const FBox2D& OtherBounds = TestWidget.Bounds;
 				const double OtherArea = TestBounds.GetArea();
 				const bool bOtherInVP = InViewportRect.IsInside(OtherBounds);
-				UE_LOG(DCLogModifier, Warning, TEXT("%s - OtherWidget %s | Bounds %s | Area %f | InVP %s"), *TestPair, *GetNameSafe(OtherWidget.Widget), *OtherBounds.ToString(), OtherArea, *ResultStr(bOtherInVP));
+				UE_LOG(LogDCModifier, Warning, TEXT("%s - OtherWidget %s | Bounds %s | Area %f | InVP %s"), *TestPair, *GetNameSafe(OtherWidget.Widget), *OtherBounds.ToString(), OtherArea, *ResultStr(bOtherInVP));
 
 				const bool bHasSameRoot = OtherWidget.RootWidget == TestWidget.RootWidget;
 				const bool bIntersects = TestBounds.Intersect(OtherBounds);
@@ -420,37 +420,37 @@ void UDC_ModifierUIEvasion::PrintDebugPrune(const TArrayView<FDC_WidgetBoundsUI>
 				const bool bIsOnTop = TestBounds.IsInsideOrOn(OtherBounds.Min) && TestBounds.IsInsideOrOn(OtherBounds.Max);
 
 				const FBox2D OverlapArea = TestBounds.Overlap(OtherBounds);
-				UE_LOG(DCLogModifier, Warning, TEXT("%s --- SameRoot %s | Intersect %s | IsInside %s | IsOnTop %s"), *TestPair, *ResultStr(bHasSameRoot), *ResultStr(bIntersects), *ResultStr(bIsInside), *ResultStr(bIsOnTop));
+				UE_LOG(LogDCModifier, Warning, TEXT("%s --- SameRoot %s | Intersect %s | IsInside %s | IsOnTop %s"), *TestPair, *ResultStr(bHasSameRoot), *ResultStr(bIntersects), *ResultStr(bIsInside), *ResultStr(bIsOnTop));
 
-				if(bHasSameRoot && (bIsInside || bIsOnTop))
+				if (bHasSameRoot && (bIsInside || bIsOnTop))
 				{
-					UE_LOG(DCLogModifier, Warning, TEXT("| --- Discarded --- (Inside %s | Ontop %s)"), *ResultStr(bIsInside), *ResultStr(bIsOnTop));
+					UE_LOG(LogDCModifier, Warning, TEXT("| --- Discarded --- (Inside %s | Ontop %s)"), *ResultStr(bIsInside), *ResultStr(bIsOnTop));
 					TArray<FDC_WidgetBoundsUI*>& Bucket = DiscardBucket.FindOrAdd(&InContainer[i]);
 					Bucket.Add(&InContainer[j]);
 				}
 			}
 		}
 
-		UE_LOG(DCLogModifier, Warning, TEXT("===== END END END END ====="));
-		UE_LOG(DCLogModifier, Warning, TEXT("===== Prun Result ====="));
+		UE_LOG(LogDCModifier, Warning, TEXT("===== END END END END ====="));
+		UE_LOG(LogDCModifier, Warning, TEXT("===== Prun Result ====="));
 
-		for(auto& [Discarder, Bucket] : DiscardBucket)
+		for (auto& [Discarder, Bucket] : DiscardBucket)
 		{
-			UE_LOG(DCLogModifier, Warning, TEXT("| %i Discarded by - %s"), Bucket.Num(), *GetNameSafe(Discarder->Widget));
+			UE_LOG(LogDCModifier, Warning, TEXT("| %i Discarded by - %s"), Bucket.Num(), *GetNameSafe(Discarder->Widget));
 		}
 
-		UE_LOG(DCLogModifier, Warning, TEXT("===== Prun List ====="));
-		for(auto& [Discarder, Bucket] : DiscardBucket)
+		UE_LOG(LogDCModifier, Warning, TEXT("===== Prun List ====="));
+		for (auto& [Discarder, Bucket] : DiscardBucket)
 		{
 
-			UE_LOG(DCLogModifier, Warning, TEXT("| ---- %s ---- | Root %s |"), *GetNameSafe(Discarder->Widget), *GetNameSafe(Discarder->RootWidget));
-			for(const FDC_WidgetBoundsUI* Other : Bucket)
+			UE_LOG(LogDCModifier, Warning, TEXT("| ---- %s ---- | Root %s |"), *GetNameSafe(Discarder->Widget), *GetNameSafe(Discarder->RootWidget));
+			for (const FDC_WidgetBoundsUI* Other : Bucket)
 			{
-				UE_LOG(DCLogModifier, Warning, TEXT("| ->->->->-> %s |"), *GetNameSafe(Other->Widget));
+				UE_LOG(LogDCModifier, Warning, TEXT("| ->->->->-> %s |"), *GetNameSafe(Other->Widget));
 			}
 		}
 
-		UE_LOG(DCLogModifier, Warning, TEXT("=+=+=+=+= FIN FIN FIN FIN =+=+=+=+="));
+		UE_LOG(LogDCModifier, Warning, TEXT("=+=+=+=+= FIN FIN FIN FIN =+=+=+=+="));
 	}
 };
 
@@ -458,23 +458,23 @@ void UDC_ModifierUIEvasion::ModifyCamera(float DeltaTime, FVector ViewLocation, 
 {
 	Super::ModifyCamera(DeltaTime, ViewLocation, ViewRotation, FOV, NewViewLocation, NewViewRotation, NewFOV);
 
-	if(!IsValid(CameraOwner)) return;
+	if (!IsValid(CameraOwner)) return;
 
 	const UWorld* World = GetWorld();
-	if(!IsValid(World)) return;
+	if (!IsValid(World)) return;
 
 	const AActor* ViewTarget = GetViewTarget();
-	if(!IsValid(ViewTarget)) return;
+	if (!IsValid(ViewTarget)) return;
 
-	const bool bIsInSeamlessTravel           = World->IsInSeamlessTravel();
-	const bool bHasAnyLevelMakingInvisible   = World->HasAnyLevelMakingInvisible();
+	const bool bIsInSeamlessTravel = World->IsInSeamlessTravel();
+	const bool bHasAnyLevelMakingInvisible = World->HasAnyLevelMakingInvisible();
 	const bool bHasStreamingLevelsToConsider = World->HasStreamingLevelsToConsider();
 	if (bIsInSeamlessTravel || bHasAnyLevelMakingInvisible || bHasStreamingLevelsToConsider) return;
 
 	const APlayerController* PC = CameraOwner->GetOwningPlayerController();
-	if(!IsValid(PC)) return;
+	if (!IsValid(PC)) return;
 
-	if(WidgetRects.IsEmpty()) { CollectScreenUICoverage(); }
+	if (WidgetRects.IsEmpty()) { CollectScreenUICoverage(); }
 
 	const FVector VTLocation = ViewTarget->GetActorLocation();
 	const FQuat VTRotation = ViewTarget->GetActorTransform().GetRotation();
@@ -482,20 +482,20 @@ void UDC_ModifierUIEvasion::ModifyCamera(float DeltaTime, FVector ViewLocation, 
 	bool bHasOverlap = false;
 
 	// update bounds if they're ever invalidated
-	if(!ViewTargetBounds.IsValid)
+	if (!ViewTargetBounds.IsValid)
 	{
 		FBox VTBounds = ComputeTargetBoundingBox(ViewTarget, 0).GetBox();
 
 		if (VTBounds.IsValid)
 		{
-			VTBounds = VTBounds.ExpandBy(-FVector{0, 0, 0.95*VTBounds.GetExtent().Z});
-			
+			VTBounds = VTBounds.ExpandBy(-FVector{0, 0, 0.95 * VTBounds.GetExtent().Z});
+
 			const FTransform& VTTransform = ViewTarget->GetActorTransform();
 			ViewTargetBounds = VTBounds.InverseTransformBy(VTTransform);
 		}
 	}
 
-	if(ViewTargetBounds.IsValid)
+	if (ViewTargetBounds.IsValid)
 	{
 		// update on screen bounding box
 		FBox2D ScreenBB(ForceInit);
@@ -504,7 +504,7 @@ void UDC_ModifierUIEvasion::ModifyCamera(float DeltaTime, FVector ViewLocation, 
 			ViewTargetBounds.GetVertices(BoundingBoxVertices);
 			const TArrayView<FVector> VerticesArraytView = BoundingBoxVertices;
 
-			for(const FVector& Vertex : VerticesArraytView)
+			for (const FVector& Vertex : VerticesArraytView)
 			{
 				const FVector WorldPosition = VTLocation + VTRotation.RotateVector(Vertex);
 
@@ -519,7 +519,7 @@ void UDC_ModifierUIEvasion::ModifyCamera(float DeltaTime, FVector ViewLocation, 
 			}
 			ScreenBB = FBox2D::BuildAABB(ScreenBB.GetCenter(), ScreenBB.GetExtent() * ScreenBoundsSizeMultiplier);
 
-			if(ensureAlways(ScreenBB.bIsValid))
+			if (ensureAlways(ScreenBB.bIsValid))
 			{
 				const double DesktopWindowScale = UDC_ModifierUtils::GetDesktopScaleForGameWindow();
 				ScreenBB.Min /= DesktopWindowScale;
@@ -528,15 +528,16 @@ void UDC_ModifierUIEvasion::ModifyCamera(float DeltaTime, FVector ViewLocation, 
 			}
 		}
 
-		FVector CameraLocation; FRotator CameraRotation;
+		FVector CameraLocation;
+		FRotator CameraRotation;
 		CameraOwner->GetCameraViewPoint(CameraLocation, CameraRotation);
 		const FVector ScreenCenter = DeprojectToWorldPlane(CameraLocation, CameraRotation.Vector());
 		FVector2D ScreenCenter2D;
 		FVector2D VTScreenPos2D;
-		ProjectWorldSpaceToScreenSpace(PC, VTLocation, VTScreenPos2D); 
-		ProjectWorldSpaceToScreenSpace(PC, ScreenCenter,ScreenCenter2D);
+		ProjectWorldSpaceToScreenSpace(PC, VTLocation, VTScreenPos2D);
+		ProjectWorldSpaceToScreenSpace(PC, ScreenCenter, ScreenCenter2D);
 
-		if(ViewTargetScreenBounds.bIsValid)
+		if (ViewTargetScreenBounds.bIsValid)
 		{
 			// Find all overlapping ui rects
 			// TArray, not TArrayView: FilterByPredicate returns a temporary - a view of it would dangle.
@@ -544,27 +545,27 @@ void UDC_ModifierUIEvasion::ModifyCamera(float DeltaTime, FVector ViewLocation, 
 			{
 				return !WidgetRect.bIsRoot && WidgetRect.Bounds.Overlap(ScreenBB).bIsValid;
 			});
-			
-			if(!ViewTargetWidgetOverlap.IsEmpty())
+
+			if (!ViewTargetWidgetOverlap.IsEmpty())
 			{
 				FVector2D ScreenSpaceOverlap{};
 				int32 NumValidOverlaps{};
-				for(const FDC_WidgetBoundsUI& WidgetRect : ViewTargetWidgetOverlap)
+				for (const FDC_WidgetBoundsUI& WidgetRect : ViewTargetWidgetOverlap)
 				{
 					// ignore potential overlays and and UI elements intentionally placed over ViewTarget
-					if(ViewTargetScreenBounds.IsInside(WidgetRect.Bounds) || WidgetRect.Bounds.IsInside(ViewTargetScreenBounds)) continue;
+					if (ViewTargetScreenBounds.IsInside(WidgetRect.Bounds) || WidgetRect.Bounds.IsInside(ViewTargetScreenBounds)) continue;
 
 					const FBox2D& OverlapRect = WidgetRect.Bounds.Overlap(ViewTargetScreenBounds);
-					if(!OverlapRect.bIsValid) continue;
+					if (!OverlapRect.bIsValid) continue;
 
 					bHasOverlap = true;
-					
+
 					ScreenSpaceOverlap += OverlapRect.GetClosestPointTo(ScreenCenter2D) - ScreenCenter2D;
 					// get the square distance of the overlap
 					++NumValidOverlaps;
 				}
 
-				if(NumValidOverlaps != 0)
+				if (NumValidOverlaps != 0)
 				{
 					const FVector2D ScreenSpaceDirection = ScreenSpaceOverlap / NumValidOverlaps;
 					const FVector2D ScreenSpaceOffsetCorrection = ScreenSpaceDirection * OffsetCorrectionMultiplyer;
@@ -586,13 +587,13 @@ void UDC_ModifierUIEvasion::ModifyCamera(float DeltaTime, FVector ViewLocation, 
 
 	if (RequiredUIOffset.HasReachedTarget(TargetTolerance) && (RequiredUIOffset.Target != RequiredUIOffset.Initial))
 	{
-		if(!bHasOverlap)
+		if (!bHasOverlap)
 		{
 			HoldTime += DeltaTime;
 		}
 	}
 
-	if(HoldTime >= CorrectionHoldTime)
+	if (HoldTime >= CorrectionHoldTime)
 	{
 		ResetEvasionOffset();
 	}
@@ -614,10 +615,10 @@ void UDC_ModifierUIEvasion::CollectScreenUICoverage_Blueprint()
 
 void UDC_ModifierUIEvasion::CollectScreenUICoverage()
 {
-	if(!CameraOwner) return;
+	if (!CameraOwner) return;
 
 	APlayerController* PlayerController = CameraOwner->GetOwningPlayerController();
-	if(!PlayerController) return;
+	if (!PlayerController) return;
 
 	const double GameWindowDesctopScale = UDC_ModifierUtils::GetDesktopScaleForGameWindow();
 	const FVector2D ViewportSize = UWidgetLayoutLibrary::GetViewportSize(this) / GameWindowDesctopScale;
@@ -629,15 +630,16 @@ void UDC_ModifierUIEvasion::CollectScreenUICoverage()
 		ViewportRect = FBox2D(FVector2D::ZeroVector, PreviousViewportSize);
 	}
 
-	if(!ViewportRect.bIsValid) return;
+	if (!ViewportRect.bIsValid) return;
 
 	TArray<UUserWidget*> RootWidgets{};
 	UWidgetBlueprintLibrary::GetAllWidgetsOfClass(this, RootWidgets, UUserWidget::StaticClass(), bConsiderTopLevelWidgetOnly);
 
-	if(RootWidgets.IsEmpty()) return;
+	if (RootWidgets.IsEmpty()) return;
 
-	TArray<FDC_WidgetBoundsUI> Container{}; Container.Reserve(RootWidgets.Num());
-	for(UUserWidget* RootWidget : RootWidgets)
+	TArray<FDC_WidgetBoundsUI> Container{};
+	Container.Reserve(RootWidgets.Num());
+	for (UUserWidget* RootWidget : RootWidgets)
 	{
 		if (!IsValid(RootWidget)) continue;
 		if (!WidgetIgnoreFilter.IsEmpty() && WidgetIgnoreFilter.Contains(RootWidget->GetClass())) continue;
@@ -649,47 +651,47 @@ void UDC_ModifierUIEvasion::CollectScreenUICoverage()
 
 		// traverse widget tree
 		WidgetTree->ForEachWidget([&Container, &RootWidget, &ViewportRect, &GameWindowDesctopScale, this](UWidget* Widget)
-			{
-				if(!IsValid(Widget)) return;
-				if (IsFiltered(this, RootWidget)) return;
-				if(!IsVisibleForPaint(Widget)) return;
-				if(Widget->IsA<UPanelWidget>()) return;
+		{
+			if (!IsValid(Widget)) return;
+			if (IsFiltered(this, RootWidget)) return;
+			if (!IsVisibleForPaint(Widget)) return;
+			if (Widget->IsA<UPanelWidget>()) return;
 
-				const FGeometry& Geometry = Widget->GetCachedGeometry();
-				const FVector2D LocalSize = Geometry.GetLocalSize();
-				// check size of Geometry is valid.
-				if(LocalSize.IsNearlyZero()) return;
+			const FGeometry& Geometry = Widget->GetCachedGeometry();
+			const FVector2D LocalSize = Geometry.GetLocalSize();
+			// check size of Geometry is valid.
+			if (LocalSize.IsNearlyZero()) return;
 
-				// Widget Local-space -> Absolute-space
-				const FVector2D AbsTopLeft = Geometry.LocalToAbsolute(FVector2D::ZeroVector);
-				const FVector2D AbsBottomRight = Geometry.LocalToAbsolute(LocalSize);
+			// Widget Local-space -> Absolute-space
+			const FVector2D AbsTopLeft = Geometry.LocalToAbsolute(FVector2D::ZeroVector);
+			const FVector2D AbsBottomRight = Geometry.LocalToAbsolute(LocalSize);
 
-				FVector2D PixelTopLeft{}, ViewportTopLef{};
-				FVector2D PixelBottomRight{}, ViewportBottomRight{};
+			FVector2D PixelTopLeft{}, ViewportTopLef{};
+			FVector2D PixelBottomRight{}, ViewportBottomRight{};
 
-				// Widget Absplute-space -> Screen-space
-				USlateBlueprintLibrary::AbsoluteToViewport(Widget, AbsTopLeft, PixelTopLeft, ViewportTopLef);
-				USlateBlueprintLibrary::AbsoluteToViewport(Widget, AbsBottomRight, PixelBottomRight, ViewportBottomRight);
+			// Widget Absplute-space -> Screen-space
+			USlateBlueprintLibrary::AbsoluteToViewport(Widget, AbsTopLeft, PixelTopLeft, ViewportTopLef);
+			USlateBlueprintLibrary::AbsoluteToViewport(Widget, AbsBottomRight, PixelBottomRight, ViewportBottomRight);
 
-				PixelTopLeft /= GameWindowDesctopScale;
-				PixelBottomRight /= GameWindowDesctopScale;
+			PixelTopLeft /= GameWindowDesctopScale;
+			PixelBottomRight /= GameWindowDesctopScale;
 
-				const bool bIsInsideViewport = ViewportRect.IsInside(PixelTopLeft) && ViewportRect.IsInside(PixelBottomRight);
+			const bool bIsInsideViewport = ViewportRect.IsInside(PixelTopLeft) && ViewportRect.IsInside(PixelBottomRight);
 
-				if(!bIsInsideViewport) return;
+			if (!bIsInsideViewport) return;
 
-				FBox2D Bounds(ForceInit);
-				Bounds.Min = FVector2D(FMath::Min(PixelTopLeft.X, PixelBottomRight.X), FMath::Min(PixelTopLeft.Y, PixelBottomRight.Y));
-				Bounds.Max = FVector2D(FMath::Max(PixelTopLeft.X, PixelBottomRight.X), FMath::Max(PixelTopLeft.Y, PixelBottomRight.Y));
-				//FDC_WidgetBoundsUI
-				// register widget state
-				Container.Emplace(FDC_WidgetBoundsUI{
-					.RootWidget = RootWidget,
-					.Widget		= Widget,
-					.Bounds		= Bounds,
-					.bIsRoot	= false
-				});
+			FBox2D Bounds(ForceInit);
+			Bounds.Min = FVector2D(FMath::Min(PixelTopLeft.X, PixelBottomRight.X), FMath::Min(PixelTopLeft.Y, PixelBottomRight.Y));
+			Bounds.Max = FVector2D(FMath::Max(PixelTopLeft.X, PixelBottomRight.X), FMath::Max(PixelTopLeft.Y, PixelBottomRight.Y));
+			//FDC_WidgetBoundsUI
+			// register widget state
+			Container.Emplace(FDC_WidgetBoundsUI{
+				.RootWidget = RootWidget,
+				.Widget     = Widget,
+				.Bounds     = Bounds,
+				.bIsRoot    = false
 			});
+		});
 
 		const FGeometry& Geometry = RootWidget->GetCachedGeometry();
 		FVector2D LocalSize = Geometry.GetLocalSize();
@@ -714,9 +716,9 @@ void UDC_ModifierUIEvasion::CollectScreenUICoverage()
 
 		Container.Emplace(FDC_WidgetBoundsUI{
 			.RootWidget = RootWidget,
-			.Widget		= RootWidget,
-			.Bounds		= Bounds,
-			.bIsRoot	= true
+			.Widget     = RootWidget,
+			.Bounds     = Bounds,
+			.bIsRoot    = true
 		});
 	}
 
@@ -740,8 +742,8 @@ void UDC_ModifierUIEvasion::CollectScreenUICoverage()
 		// Check if the screen area is already covered.
 		CopyContainer.RemoveAll([&UIWidget](const FDC_WidgetBoundsUI& W) -> bool
 		{
-			if(!IsValid(W.RootWidget)) return false;
-			if(!IsValid(W.Widget)) return false;
+			if (!IsValid(W.RootWidget)) return false;
+			if (!IsValid(W.Widget)) return false;
 
 			return UIWidget.Bounds.IsInside(W.Bounds);
 		});
@@ -755,7 +757,7 @@ void UDC_ModifierUIEvasion::CollectScreenUICoverage()
 
 	for (const FDC_WidgetBoundsUI& UIWidget : CopyContainer)
 	{
-		if(!IsValid(UIWidget.Widget) || UIWidget.bIsRoot) continue;
+		if (!IsValid(UIWidget.Widget) || UIWidget.bIsRoot) continue;
 		RegisterWidgetListener(UIWidget.Widget);
 	}
 
@@ -766,7 +768,7 @@ void UDC_ModifierUIEvasion::CollectScreenUICoverage()
 void UDC_ModifierUIEvasion::WidgetAdded(UWidget* Widget, ULocalPlayer* LocalPlayer)
 {
 	// currently just clear everything.
-	if(IsDisabled()) return;
+	if (IsDisabled()) return;
 
 	DelayUIClear();
 }
@@ -774,7 +776,7 @@ void UDC_ModifierUIEvasion::WidgetAdded(UWidget* Widget, ULocalPlayer* LocalPlay
 void UDC_ModifierUIEvasion::WidgetRemoved(UWidget* Widget)
 {
 	// currently just clear everything.
-	if(IsDisabled()) return;
+	if (IsDisabled()) return;
 
 	DelayUIClear();
 }
@@ -796,7 +798,8 @@ void UDC_ModifierUIEvasion::WorldSpaceDebugDrawing(UCanvas* Canvas, const FDebug
 
 	if (!IsValid(CameraOwner)) return;
 
-	FVector CameraLocation; FRotator CameraRotation;
+	FVector CameraLocation;
+	FRotator CameraRotation;
 	CameraOwner->GetCameraViewPoint(CameraLocation, CameraRotation);
 
 	const FVector ScreenCenter = DeprojectToWorldPlane(CameraLocation, CameraRotation.Vector());
@@ -805,9 +808,9 @@ void UDC_ModifierUIEvasion::WorldSpaceDebugDrawing(UCanvas* Canvas, const FDebug
 	DrawDebugSphere(GetWorld(), ScreenCenter + RequiredUIOffset.Initial, 1350, 16, FColor::White, false, -1, 0, 80);
 	DrawDebugSphere(GetWorld(), ScreenCenter + RequiredUIOffset.Current, 1500, 16, FColor::Blue, false, -1, 0, 80);
 	DrawDebugSphere(GetWorld(), ScreenCenter + RequiredUIOffset.Target, 1350, 16, FColor::Green, false, -1, 0, 80);
-	DrawDebugDirectionalArrow(GetWorld(),ScreenCenter + RequiredUIOffset.Initial, ScreenCenter + RequiredUIOffset.Target, 750, FColor::White, false, -1, 0, 70);
+	DrawDebugDirectionalArrow(GetWorld(), ScreenCenter + RequiredUIOffset.Initial, ScreenCenter + RequiredUIOffset.Target, 750, FColor::White, false, -1, 0, 70);
 	DrawDebugSphere(GetWorld(), ScreenDebugOverlaps.WorldOffsetTarget, 1200, 16, FColor::Orange, false, -1, 0, 70);
-	
+
 	const FVector VTLocation = ViewTarget->GetActorLocation();
 	const FQuat VTRotation = ViewTarget->GetActorTransform().GetRotation();
 	DrawDebugBox(World, VTLocation + ViewTargetBounds.GetCenter(), ViewTargetBounds.GetExtent(), VTRotation, FColor::White, false, -1, 0, 20.0);
@@ -828,7 +831,7 @@ void UDC_ModifierUIEvasion::ScreenSpaceDebugDrawing(UCanvas* Canvas, const FDebu
 	if (WidgetRects.IsEmpty()) return;
 
 	const APlayerController* PC = CameraOwner->GetOwningPlayerController();
-	if(!IsValid(PC)) return;
+	if (!IsValid(PC)) return;
 
 	const FBox2D& ScreenBB = ViewTargetScreenBounds;
 
@@ -846,7 +849,7 @@ void UDC_ModifierUIEvasion::ScreenSpaceDebugDrawing(UCanvas* Canvas, const FDebu
 
 	TMap<UUserWidget*, bool> RootIntersected{};
 
-	auto DebugColor = [](const bool bIsError) -> FColor 
+	auto DebugColor = [](const bool bIsError) -> FColor
 	{
 		return bIsError ? FColor::Red : FColor::Green;
 	};
@@ -905,7 +908,7 @@ void UDC_ModifierUIEvasion::ScreenSpaceDebugDrawing(UCanvas* Canvas, const FDebu
 			YPos -= 2.1f;
 			FIndenter ChildIndent(Indent);
 			DisplayDebugManager.SetDrawColor(DebugColor(IntersectedWidget[widgetIndex--]));
-			const FString PipeChar = (!WidgetRects.IsValidIndex(i-1) || WidgetRects[i-1].bIsRoot) ? TEXT("└") : TEXT("├");
+			const FString PipeChar = (!WidgetRects.IsValidIndex(i - 1) || WidgetRects[i - 1].bIsRoot) ? TEXT("└") : TEXT("├");
 			DisplayDebugManager.DrawString(FString::Printf(TEXT("%s %s    (%s)"),
 				*PipeChar, *GetFNameSafe(WidgetRect.Widget).ToString(), *GetFNameSafe(WidgetRect.Widget->GetClass()).ToString()), Indent);
 		}
@@ -937,13 +940,14 @@ void UDC_ModifierUIEvasion::ScreenSpaceDebugDrawing(UCanvas* Canvas, const FDebu
 	constexpr int32 NumSides = 16;
 	constexpr float LineThicknessCircle = 2;
 
-	FVector ViewLocation; FRotator ViewRotation;
+	FVector ViewLocation;
+	FRotator ViewRotation;
 	CameraOwner->GetCameraViewPoint(ViewLocation, ViewRotation);
 	const FVector ScreenCenter = DeprojectToWorldPlane(ViewLocation, ViewRotation.Vector());
 
 	FVector2D ScreenCenter2D = FVector2D(Canvas->Project(ScreenCenter));
 
-	DrawDebugCanvas2DCircle(Canvas, ScreenCenter2D, Radius, NumSides, FColor::Cyan, 2*LineThicknessCircle);
+	DrawDebugCanvas2DCircle(Canvas, ScreenCenter2D, Radius, NumSides, FColor::Cyan, 2 * LineThicknessCircle);
 
 	const FVector2D CircleCenterTR = {ScreenBB.Max.X, ScreenBB.Min.Y};
 	const FVector2D CircleCenterTL = ScreenBB.Min;
@@ -952,44 +956,44 @@ void UDC_ModifierUIEvasion::ScreenSpaceDebugDrawing(UCanvas* Canvas, const FDebu
 
 	DrawDebugCanvas2DCircle(Canvas, CircleCenterTR, Radius, NumSides, DebugColor(bTopR), LineThicknessCircle);
 	DrawDebugCanvas2DCircle(Canvas, CircleCenterTL, Radius, NumSides, DebugColor(bTopL), LineThicknessCircle);
-	DrawDebugCanvas2DCircle(Canvas, CircleCenterBR, Radius, NumSides, DebugColor(bBottomR ), LineThicknessCircle);
+	DrawDebugCanvas2DCircle(Canvas, CircleCenterBR, Radius, NumSides, DebugColor(bBottomR), LineThicknessCircle);
 	DrawDebugCanvas2DCircle(Canvas, CircleCenterBL, Radius, NumSides, DebugColor(bBottomL), LineThicknessCircle);
 
 	for (const FVector2D& OverlapDir : ScreenDebugOverlaps.OverlapDir)
 	{
 		DrawDebugCanvas2DLine(Canvas, ScreenCenter2D, ScreenCenter2D + OverlapDir, FColor::Cyan, 2);
-		DrawDebugCanvas2DCircle(Canvas, ScreenCenter2D + OverlapDir, 4,8,  FColor::Cyan, 2);
+		DrawDebugCanvas2DCircle(Canvas, ScreenCenter2D + OverlapDir, 4, 8, FColor::Cyan, 2);
 	}
 
 	DrawDebugCanvas2DLine(Canvas, ScreenCenter2D, ScreenCenter2D + ScreenDebugOverlaps.OffsetDirection, FColor::Yellow, 2);
-	DrawDebugCanvas2DLine(Canvas, ScreenCenter2D + FVector2D(0,5), ScreenCenter2D + ScreenDebugOverlaps.OffsetCorrection + FVector2D(0,5), FColor::Magenta, 2);
-	DrawDebugCanvas2DCircle(Canvas, ScreenDebugOverlaps.Offset, 4,8,  FColor::Purple, 2);
+	DrawDebugCanvas2DLine(Canvas, ScreenCenter2D + FVector2D(0, 5), ScreenCenter2D + ScreenDebugOverlaps.OffsetCorrection + FVector2D(0, 5), FColor::Magenta, 2);
+	DrawDebugCanvas2DCircle(Canvas, ScreenDebugOverlaps.Offset, 4, 8, FColor::Purple, 2);
 
 	for (const FVector2D& OverlapPoint : ScreenDebugOverlaps.OverlapPoint)
 	{
 		DrawDebugCanvas2DCircle(Canvas, OverlapPoint, 4, 8, FColor::Red, 2);
 	}
-	
+
 	if (!ViewTargetScreenBounds.bIsValid) return;
-	
+
 	// Find all overlapping ui rects
 	// TArray, not TArrayView: FilterByPredicate returns a temporary - a view of it would dangle.
 	const TArray<FDC_WidgetBoundsUI> ViewTargetWidgetOverlap = WidgetRects.FilterByPredicate([&ScreenBB](const FDC_WidgetBoundsUI& WidgetRect) -> bool
 	{
 		return !WidgetRect.bIsRoot && WidgetRect.Bounds.Overlap(ScreenBB).bIsValid;
 	});
-	
+
 	if (ViewTargetWidgetOverlap.IsEmpty()) return;
 	bool& bIsOverlappingUI = ScreenDebugOverlaps.bIsOverlappingUI;
 	uint32 NumValidOverlaps = 0;
 	FVector2D AccumulatedOverlapDirection{};
-	for(const FDC_WidgetBoundsUI& WidgetRect : ViewTargetWidgetOverlap)
+	for (const FDC_WidgetBoundsUI& WidgetRect : ViewTargetWidgetOverlap)
 	{
 		// ignore potential overlays and and UI elements intentionally placed over ViewTarget
-		if(ViewTargetScreenBounds.IsInside(WidgetRect.Bounds) || WidgetRect.Bounds.IsInside(ViewTargetScreenBounds)) continue;
+		if (ViewTargetScreenBounds.IsInside(WidgetRect.Bounds) || WidgetRect.Bounds.IsInside(ViewTargetScreenBounds)) continue;
 
 		const FBox2D& OverlapRect = WidgetRect.Bounds.Overlap(ViewTargetScreenBounds);
-		if(!OverlapRect.bIsValid) continue;
+		if (!OverlapRect.bIsValid) continue;
 
 		ScreenDebugOverlaps.OverlapPoint.Add(OverlapRect.GetClosestPointTo(ScreenCenter2D));
 		ScreenDebugOverlaps.OverlapDir.Add(OverlapRect.GetClosestPointTo(ScreenCenter2D) - ScreenCenter2D);

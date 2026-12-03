@@ -6,7 +6,7 @@
 #include "DC_Modifier.h"
 #include "DC_ModifierAdaptiveLead.generated.h"
 
-USTRUCT(BlueprintType, meta = (DisplayName = "Adaptive-Lead Modifier Settings", Category = "Dynamic Camera", ShowOnlyInnerProperties))
+USTRUCT(BlueprintType, meta = (DisplayName = "DC Adaptive-Lead Modifier Settings", Category = "Dynamic Camera", ShowOnlyInnerProperties))
 struct FDC_ModifierAdaptiveLeadSettings
 {
 	GENERATED_BODY();

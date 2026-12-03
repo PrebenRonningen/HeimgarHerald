@@ -6,7 +6,7 @@
 #include "Engine/DeveloperSettings.h"
 #include "DC_CameraSettings.generated.h"
 
-UCLASS(BlueprintType, config=Game, defaultconfig, meta=(DisplayName="C-Beams Camera"))
+UCLASS(BlueprintType, config=Game, defaultconfig, meta=(DisplayName="DC Dynamic Camera Settings"))
 class DYNAMICCAMERA_API UDC_CameraSettings : public UDeveloperSettings
 {
 	GENERATED_BODY()

@@ -9,7 +9,7 @@
 #include "Engine/DataAsset.h"
 #include "DC_PlayerCameraManagerData.generated.h"
 
-UCLASS(meta = (DisplayName = "Camera Manager Data", Category = "Dynamic Camera"))
+UCLASS(meta = (DisplayName = "DC Camera Manager Data", Category = "Dynamic Camera"))
 class DYNAMICCAMERA_API UDC_PlayerCameraManagerData : public UDataAsset
 {
 	GENERATED_BODY()
