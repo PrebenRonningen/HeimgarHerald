@@ -35,12 +35,18 @@
 			"Enabled": true
 		},
 		{
-			"Name": "DirectiveUtilities",
-			"Enabled": true
+			"Name": "UIMaterialLab",
+			"Enabled": false,
+			"MarketplaceURL": "https://www.fab.com/listings/69680f34-e5d2-44e6-b023-f054bbf629eb"
 		},
 		{
-			"Name": "UIMaterialLab",
-			"Enabled": true
+			"Name": "DirectiveUtilities",
+			"Enabled": false,
+			"SupportedTargetPlatforms": [
+				"Win64",
+				"Mac",
+				"Linux"
+			]
 		},
 		{
 			"Name": "ModelingToolsEditorMode",
@@ -586,20 +592,6 @@
 		{
 			"Name": "PCGPrimitives_MeshPartitionInterop",
 			"Enabled": true
-		},
-		{
-			"Name": "UIMaterialLab",
-			"Enabled": false,
-			"MarketplaceURL": "https://www.fab.com/listings/69680f34-e5d2-44e6-b023-f054bbf629eb"
-		},
-		{
-			"Name": "DirectiveUtilities",
-			"Enabled": false,
-			"SupportedTargetPlatforms": [
-				"Win64",
-				"Mac",
-				"Linux"
-			]
 		}
 	],
 	"TargetPlatforms": [
