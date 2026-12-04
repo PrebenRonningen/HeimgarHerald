@@ -22,7 +22,7 @@ public:
 	TObjectPtr<UInputAction> MoveAction = nullptr;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Input)
-	TObjectPtr<UInputAction> TurnAction = nullptr;
+	TObjectPtr<UInputAction> LookAction = nullptr;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Input)
 	TObjectPtr<UInputAction> SneakAction = nullptr;
@@ -31,10 +31,10 @@ public:
 	TObjectPtr<UInputAction> RunAction = nullptr;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Input)
-	TObjectPtr<UInputAction> CrouchAction = nullptr;
+	TObjectPtr<UInputAction> JumpAction = nullptr;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Input)
-	TObjectPtr<UInputAction> JumpAction = nullptr;
+	TObjectPtr<UInputAction> CrouchAction = nullptr;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Input)
 	TObjectPtr<UInputAction> LeanAction = nullptr;
@@ -57,11 +57,19 @@ public:
 
 	void TickMoveInput(const FInputActionValue& InValue);
 	void TickLookInput(const FInputActionValue& InValue);
-	void TickSneakLookInput(const FInputActionValue& InValue);
-	void TickRunInput(const FInputActionValue& InValue);
-	void TickCrouchInput(const FInputActionValue& InValue);
-	void TickJumpInput(const FInputActionValue& InValue);
 	void TickLeanInput(const FInputActionValue& InValue);
+
+	void TickSneakInput(const FInputActionValue& InValue);
+	void EndSneakInput(const FInputActionValue& InValue);
+
+	void TickRunInput(const FInputActionValue& InValue);
+	void EndRunInput(const FInputActionValue& InValue);
+
+	void TickCrouchInput(const FInputActionValue& InValue);
+	void EndCrouchInput(const FInputActionValue& InValue);
+
+	void TickJumpInput(const FInputActionValue& InValue);
+	void EndJumpInput(const FInputActionValue& InValue);
 
 protected:
 

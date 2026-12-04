@@ -26,6 +26,8 @@ public:
 	virtual void BeginPlay() override;
 	//~ End UActorComponent Interface
 
+	void InteractInput(const FInputActionValue& InValue);
+
 protected:
 
 	//~ Begin UHH_ControllerComponent interface

@@ -22,4 +22,20 @@ public:
 	virtual void Tick(float DeltaTime) override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 	//~ End AActor Interface
+
+	void TickMove(double InRight, double InForward);
+	void TickLook(double InYaw, double InPitch);
+	void TickLean(double InRight);
+
+	void TickSneak();
+	void EndSneak();
+
+	void TickRun();
+	void EndRun();
+
+	void TickCrouch();
+	void EndCrouch();
+
+	void TickJump();
+	void EndJump();
 };
