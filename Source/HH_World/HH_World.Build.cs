@@ -10,20 +10,17 @@ public class HH_World : ModuleRules
 
 		PublicDefinitions.Add("HH_API=HEIMGARHERALD_API");
 
-		PublicDependencyModuleNames.AddRange(
-			new string[]
-			{
-				"Core",
-				"CoreUObject",
-				"Engine",
-			}
-		);
+		PublicDependencyModuleNames.AddRange(new string[]
+		{
+			"Core",
+			"CoreUObject",
+			"Engine",
+			"ModularGameplay",
+		});
 
-		PrivateDependencyModuleNames.AddRange(
-			new string[]
-			{
-			}
-		);
+		PrivateDependencyModuleNames.AddRange(new string[]
+		{
+		});
 
 		if (Target.Type == TargetType.Editor)
 		{

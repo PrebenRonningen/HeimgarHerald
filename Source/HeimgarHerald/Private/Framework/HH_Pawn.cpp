@@ -22,7 +22,7 @@ void AHH_Pawn::BeginPlay()
 	UGameFrameworkComponentManager::SendGameFrameworkComponentExtensionEvent(this, UGameFrameworkComponentManager::NAME_GameActorReady);
 
 	Super::BeginPlay();
-	
+
 }
 
 void AHH_Pawn::EndPlay(const EEndPlayReason::Type EndPlayReason)

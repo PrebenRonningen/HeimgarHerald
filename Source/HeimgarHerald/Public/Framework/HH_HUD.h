@@ -15,6 +15,6 @@ class HH_API AHH_HUD : public AHUD
 	GENERATED_BODY()
 
 public:
-	
+
 	AHH_HUD(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());
 };

@@ -6,20 +6,17 @@ public class HH_Utils : ModuleRules
 	{
 		PCHUsage = ModuleRules.PCHUsageMode.UseExplicitOrSharedPCHs;
 
-		PublicDependencyModuleNames.AddRange(
-			new string[]
-			{
-				"Core",
-				"CoreUObject",
-				"Engine",
-			}
-		);
+		PublicDependencyModuleNames.AddRange(new string[]
+		{
+			"Core",
+			"CoreUObject",
+			"Engine",
+			"ModularGameplay",
+		});
 
-		PrivateDependencyModuleNames.AddRange(
-			new string[]
-			{
-			}
-		);
+		PrivateDependencyModuleNames.AddRange(new string[]
+		{
+		});
 
 		if (Target.Type == TargetType.Editor)
 		{
@@ -27,6 +24,6 @@ public class HH_Utils : ModuleRules
 			{
 				"UnrealEd",
 			});
-		}		
+		}
 	}
 }

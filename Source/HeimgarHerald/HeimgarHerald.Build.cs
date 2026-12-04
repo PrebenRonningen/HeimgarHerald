@@ -27,11 +27,11 @@ public class HeimgarHerald : ModuleRules
 			"EnhancedInput",
 			"GameplayTags",
 			"InputCore",
-			"Niagara",
+			"ModularGameplay",
 			"NaniteBuilder",
+			"Niagara",
 			"NiagaraCore",
 			"NiagaraBlueprintNodes",
-			"ModularGameplay",
 		});
 
 		PrivateDependencyModuleNames.AddRange(new string[]
