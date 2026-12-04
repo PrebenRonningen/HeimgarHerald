@@ -64,47 +64,49 @@ if exist "Build" (
     )
 )
 
-REM === Remove Saved folder except Screenshots, Cooked, and Config ===
-if exist "Saved" (
-    set "deleteSaved=1"
-    if exist "Saved\Screenshots" (
-        set "deleteSaved=0"
-    )
-    if exist "Saved\Cooked" (
-        set "deleteSaved=0"
-    )
-    if exist "Saved\Config" (
-        set "deleteSaved=0"
-    )
-    if "!deleteSaved!"=="1" (
-        rmdir /s /q "Saved"
-        echo Removed Saved folder
-    ) else (
-        for /d %%d in ("Saved\*") do (
-            set "folder=%%~nxd"
-            if /I not "!folder!"=="Screenshots" (
-                if /I not "!folder!"=="Cooked" (
-                    if /I not "!folder!"=="Config" (
-                        rmdir /s /q "%%d"
-                        echo Removed Saved\%%~nxd
-                    )
-                )
-            )
-        )
-        for %%f in ("Saved\*") do (
-            if /I not "%%~nxf"=="Screenshots" (
-                if /I not "%%~nxf"=="Cooked" (
-                    if /I not "%%~nxf"=="Config" (
-                        del "%%f" >nul 2>&1
-                    )
-                )
-            )
-        )
-        echo Cleaned Saved folder (kept Screenshots, Cooked, and Config)
-    )
-)
+REM  REM === Remove Saved folder except Screenshots, Cooked, and Config ===
+REM  if exist "Saved" (
+REM      set "deleteSaved=1"
+REM      if exist "Saved\Screenshots" (
+REM          set "deleteSaved=0"
+REM      )
+REM      if exist "Saved\Cooked" (
+REM          set "deleteSaved=0"
+REM      )
+REM      if exist "Saved\Config" (
+REM          set "deleteSaved=0"
+REM      )
+REM      if "!deleteSaved!"=="1" (
+REM          rmdir /s /q "Saved"
+REM          echo Removed Saved folder
+REM      ) else (
+REM          for /d %%d in ("Saved\*") do (
+REM              set "folder=%%~nxd"
+REM              if /I not "!folder!"=="Screenshots" (
+REM                  if /I not "!folder!"=="Cooked" (
+REM                      if /I not "!folder!"=="Config" (
+REM                          rmdir /s /q "%%d"
+REM                          echo Removed Saved\%%~nxd
+REM                      )
+REM                  )
+REM              )
+REM          )
+REM          for %%f in ("Saved\*") do (
+REM              if /I not "%%~nxf"=="Screenshots" (
+REM                  if /I not "%%~nxf"=="Cooked" (
+REM                      if /I not "%%~nxf"=="Config" (
+REM                          if /I not "%%~nxf"=="Collections" (
+REM                             del "%%f" >nul 2>&1
+REM                         )
+REM                     )
+REM                 )
+REM             )
+REM             echo Cleaned Saved folder (kept Screenshots, Cooked, and Config)
+REM         )
+REM      )
+REM  )
 
-REM === Remove Plugins/*/Binaries except Binaries/ThirdParty ===
+REM === Remove Plugins\*\Binaries except Binaries\ThirdParty ===
 for /d %%d in ("Plugins\*") do (
     if exist "%%d\Binaries" (
         if exist "%%d\Binaries\ThirdParty" (
@@ -122,7 +124,7 @@ for /d %%d in ("Plugins\*") do (
     )
 )
 
-REM === Remove Plugins/*/Intermediate folders ===
+REM === Remove Plugins\*\Intermediate folders ===
 for /d %%d in ("Plugins\*") do (
     if exist "%%d\Intermediate" (
         rmdir /s /q "%%d\Intermediate"
@@ -148,7 +150,7 @@ for /d %%d in ("Plugins\Runtime\*") do (
     )
 )
 
-REM === Remove Plugins\Runtime\*/Intermediate folders ===
+REM === Remove Plugins\Runtime\*\Intermediate folders ===
 for /d %%d in ("Plugins\Runtime\*") do (
     if exist "%%d\Intermediate" (
         rmdir /s /q "%%d\Intermediate"
