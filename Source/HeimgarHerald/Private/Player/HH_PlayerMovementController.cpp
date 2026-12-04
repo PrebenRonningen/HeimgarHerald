@@ -4,9 +4,9 @@
 
 #include "EnhancedInputSubsystems.h"
 #include "EnhancedInputComponent.h"
-#include "InputAction.h"
-#include "InputMappingContext.h"
 #include "Framework/HH_Character.h"
+
+#include "InputAction.h"
 
 UHH_PlayerMovementController::UHH_PlayerMovementController()
 {
@@ -19,17 +19,17 @@ void UHH_PlayerMovementController::BeginPlay()
 
 void UHH_PlayerMovementController::TickMoveInput(const FInputActionValue& InValue)
 {
-	FVector2D MovementVector = Value.Get<FVector2D>();
+	FVector2D MovementVector = InValue.Get<FVector2D>();
 
 	AHH_Character* PossessedCharacter = Cast<AHH_Character>(PossessedPawn);
 	if (!IsValid(PossessedCharacter)) return;
 
-	PossessedCharacter->TickMove(LookAxisVector.X, LookAxisVector.Y);
+	PossessedCharacter->TickMove(MovementVector.X, MovementVector.Y);
 }
 
 void UHH_PlayerMovementController::TickLookInput(const FInputActionValue& InValue)
 {
-	FVector2D LookAxisVector = Value.Get<FVector2D>();
+	FVector2D LookAxisVector = InValue.Get<FVector2D>();
 
 	AHH_Character* PossessedCharacter = Cast<AHH_Character>(PossessedPawn);
 	if (!IsValid(PossessedCharacter)) return;
@@ -39,17 +39,17 @@ void UHH_PlayerMovementController::TickLookInput(const FInputActionValue& InValu
 
 void UHH_PlayerMovementController::TickLeanInput(const FInputActionValue& InValue)
 {
-	FVector2D Value = Value.Get<FVector2D>();
+	FVector2D Value = InValue.Get<FVector2D>();
 
 	AHH_Character* PossessedCharacter = Cast<AHH_Character>(PossessedPawn);
 	if (!IsValid(PossessedCharacter)) return;
 	
-	PossessedCharacter->TickLean(Value);
+	PossessedCharacter->TickLean(Value.X, Value.Y);
 }
 
 void UHH_PlayerMovementController::TickSneakInput(const FInputActionValue& InValue)
 {
-	float Value = Value.Get<float>();
+	float Value = InValue.Get<float>();
 
 	AHH_Character* PossessedCharacter = Cast<AHH_Character>(PossessedPawn);
 	if (!IsValid(PossessedCharacter)) return;
@@ -67,7 +67,7 @@ void UHH_PlayerMovementController::EndSneakInput(const FInputActionValue& InValu
 
 void UHH_PlayerMovementController::TickRunInput(const FInputActionValue& InValue)
 {
-	float Value = Value.Get<float>();
+	float Value = InValue.Get<float>();
 
 	AHH_Character* PossessedCharacter = Cast<AHH_Character>(PossessedPawn);
 	if (!IsValid(PossessedCharacter)) return;
@@ -85,7 +85,7 @@ void UHH_PlayerMovementController::EndRunInput(const FInputActionValue& InValue)
 
 void UHH_PlayerMovementController::TickCrouchInput(const FInputActionValue& InValue)
 {
-	float Value = Value.Get<float>();
+	float Value = InValue.Get<float>();
 
 	AHH_Character* PossessedCharacter = Cast<AHH_Character>(PossessedPawn);
 	if (!IsValid(PossessedCharacter)) return;
@@ -103,12 +103,12 @@ void UHH_PlayerMovementController::EndCrouchInput(const FInputActionValue& InVal
 
 void UHH_PlayerMovementController::TickJumpInput(const FInputActionValue& InValue)
 {
-	float Value = Value.Get<float>();
+	float Value = InValue.Get<float>();
 
 	AHH_Character* PossessedCharacter = Cast<AHH_Character>(PossessedPawn);
 	if (!IsValid(PossessedCharacter)) return;
 	
-	PossessedCharacter->TickJump(Value);
+	PossessedCharacter->TickJump();
 }
 
 void UHH_PlayerMovementController::EndJumpInput(const FInputActionValue& InValue)
@@ -135,14 +135,13 @@ bool UHH_PlayerMovementController::SetupEnhancedInputComponent(TObjectPtr<UEnhan
 	bool bSetupSucceeded = Super::SetupEnhancedInputComponent(InEnhancedInputComponent);
 
 	// Set up action bindings
-	UE_CLOG(!IsValid(InEnhancedInputComponent), LogFirstPersonTemplate, Error, TEXT("'%s' Failed to find an Enhanced Input Component! This template is built to use the Enhanced Input system. If you intend to use the legacy system, then you will need to update this C++ file."), *GetNameSafe(this));
 	if (!IsValid(InEnhancedInputComponent)) return false;
 
 	// Moving
-	InEnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &UHH_PlayerMovementController::MoveInput);
+	InEnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &UHH_PlayerMovementController::TickMoveInput);
 
 	// Look
-	InEnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &UHH_PlayerMovementController::LookInput);
+	InEnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &UHH_PlayerMovementController::TickLookInput);
 
 	// Lean
 	InEnhancedInputComponent->BindAction(LeanAction, ETriggerEvent::Started, this, &UHH_PlayerMovementController::TickLeanInput);

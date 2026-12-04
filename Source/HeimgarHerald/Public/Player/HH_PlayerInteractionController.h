@@ -6,7 +6,10 @@
 #include "Control/HH_ControllerComponent.h"
 #include "HH_PlayerInteractionController.generated.h"
 
+class UEnhancedInputComponent;
 class UInputAction;
+
+struct FInputActionValue;
 
 UCLASS(BlueprintType, Blueprintable, ClassGroup=(Custom), meta=(BlueprintSpawnableComponent))
 class HH_API UHH_PlayerInteractionController : public UHH_ControllerComponent

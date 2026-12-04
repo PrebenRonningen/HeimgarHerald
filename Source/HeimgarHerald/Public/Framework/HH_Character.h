@@ -25,15 +25,15 @@ public:
 
 	void TickMove(double InRight, double InForward);
 	void TickLook(double InYaw, double InPitch);
-	void TickLean(double InRight);
+	void TickLean(double InRight, double InForward);
 
-	void TickSneak();
+	void TickSneak(double Value);
 	void EndSneak();
 
-	void TickRun();
+	void TickRun(double Value);
 	void EndRun();
 
-	void TickCrouch();
+	void TickCrouch(double Value);
 	void EndCrouch();
 
 	void TickJump();

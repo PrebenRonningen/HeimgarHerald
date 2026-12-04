@@ -2,6 +2,11 @@
 
 #include "Player/HH_PlayerInteractionController.h"
 
+#include "EnhancedInputSubsystems.h"
+#include "EnhancedInputComponent.h"
+#include "Framework/HH_Character.h"
+
+#include "InputAction.h"
 
 UHH_PlayerInteractionController::UHH_PlayerInteractionController()
 {
@@ -33,7 +38,7 @@ bool UHH_PlayerInteractionController::SetupEnhancedInputComponent(TObjectPtr<UEn
 	if (!IsValid(InEnhancedInputComponent)) return false;
 
 	// Intreract
-	EnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Triggered, this, &ThisClass::InteractInput);
+	InEnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Triggered, this, &UHH_PlayerInteractionController::InteractInput);
 
 	return bSetupSucceeded;
 }

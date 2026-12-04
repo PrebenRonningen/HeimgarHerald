@@ -46,8 +46,8 @@ void AHH_Character::TickMove(double InRight, double InForward)
 	AController* CharacterController = GetController();
 	if (!IsValid(CharacterController)) return;
 
-	AddMovementInput(GetActorRightVector(), Right);
-	AddMovementInput(GetActorForwardVector(), Forward);
+	AddMovementInput(GetActorRightVector(), InRight);
+	AddMovementInput(GetActorForwardVector(), InForward);
 }
 
 void AHH_Character::TickLook(double InYaw, double InPitch)
@@ -55,15 +55,15 @@ void AHH_Character::TickLook(double InYaw, double InPitch)
 	AController* CharacterController = GetController();
 	if (!IsValid(CharacterController)) return;
 
-	AddControllerYawInput(Yaw);
-	AddControllerPitchInput(Pitch);
+	AddControllerYawInput(InYaw);
+	AddControllerPitchInput(InPitch);
 }
 
-void AHH_Character::TickLean(double InRight)
+void AHH_Character::TickLean(double InRight, double InForward)
 {
 }
 
-void AHH_Character::TickSneak()
+void AHH_Character::TickSneak(double InValue)
 {
 }
 
@@ -71,7 +71,7 @@ void AHH_Character::EndSneak()
 {
 }
 
-void AHH_Character::TickRun()
+void AHH_Character::TickRun(double InValue)
 {
 }
 
@@ -79,7 +79,7 @@ void AHH_Character::EndRun()
 {
 }
 
-void AHH_Character::TickCrouch()
+void AHH_Character::TickCrouch(double InValue)
 {
 }
 
