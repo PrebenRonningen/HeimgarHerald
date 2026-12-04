@@ -13,7 +13,8 @@ public class HH_Core : ModuleRules
 			"Engine",
 			"EnhancedInput",
 			"GameplayTags",
-            "InputCore",
+			"InputCore",
+			"ModularGameplay",
 			"Slate",
 			"SlateCore"
 		});

@@ -6,10 +6,18 @@
 #include "GameFramework/PlayerController.h"
 #include "HH_PlayerController.generated.h"
 
+class UInputMappingContext;
+
 UCLASS(BlueprintType, Blueprintable)
 class HH_API AHH_PlayerController : public APlayerController
 {
 	GENERATED_BODY()
+
+protected:
+
+	/** Input Mapping Contexts */
+	UPROPERTY(EditAnywhere, Category="Input|Input Mappings")
+	TArray<UInputMappingContext*> DefaultMappingContexts;
 
 public:
 
@@ -24,5 +32,11 @@ public:
 	//~ Begin APlayerController interface
 	virtual void ReceivedPlayer() override;
 	virtual void PlayerTick(float DeltaTime) override;
+	//~ End APlayerController interface
+
+protected:
+
+	//~ Begin APlayerController interface
+	virtual void SetupInputComponent() override;
 	//~ End APlayerController interface
 };
