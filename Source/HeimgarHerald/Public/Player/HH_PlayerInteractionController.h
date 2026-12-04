@@ -3,23 +3,35 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "Control/HH_ControllerComponentBase.h"
+#include "Control/HH_ControllerComponent.h"
 #include "HH_PlayerInteractionController.generated.h"
 
-UCLASS(ClassGroup=(Custom), meta=(BlueprintSpawnableComponent))
-class HH_API UHH_PlayerInteractionController : public UHH_ControllerComponentBase
+class UInputAction;
+
+UCLASS(BlueprintType, Blueprintable, ClassGroup=(Custom), meta=(BlueprintSpawnableComponent))
+class HH_API UHH_PlayerInteractionController : public UHH_ControllerComponent
 {
 	GENERATED_BODY()
 
 public:
 
-	UHH_PlayerInteractionController();
-
-protected:
-
-	virtual void BeginPlay() override;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Input)
+	TObjectPtr<UInputAction> InteractAction = nullptr;
 
 public:
 
-	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
+	UHH_PlayerInteractionController();
+
+	//~ Begin UActorComponent Interface
+	virtual void BeginPlay() override;
+	//~ End UActorComponent Interface
+
+protected:
+
+	//~ Begin UHH_ControllerComponent interface
+	virtual void PossessedPawnChanged(APawn* OldPawn, APawn* NewPawn) override;
+	virtual void NewPawnAssigned(APawn* NewPawn) override;
+	virtual bool SetupEnhancedInputComponent(TObjectPtr<UEnhancedInputComponent> InEnhancedInputComponent) override;
+	//~ End UHH_ControllerComponent interface
+
 };

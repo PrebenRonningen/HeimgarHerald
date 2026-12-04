@@ -2,29 +2,67 @@
 
 #include "Player/HH_PlayerMovementController.h"
 
-// Sets default values for this component's properties
+#include "EnhancedInputSubsystems.h"
+#include "EnhancedInputComponent.h"
+#include "InputAction.h"
+#include "InputMappingContext.h"
+
 UHH_PlayerMovementController::UHH_PlayerMovementController()
 {
-	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
-	// off to improve performance if you don't need them.
-	PrimaryComponentTick.bCanEverTick = true;
-
-	// ...
 }
 
-// Called when the game starts
 void UHH_PlayerMovementController::BeginPlay()
 {
 	Super::BeginPlay();
+}
 
-	// ...
+void UHH_PlayerMovementController::TickMoveInput(const FInputActionValue& InValue)
+{
 	
 }
 
-// Called every frame
-void UHH_PlayerMovementController::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+void UHH_PlayerMovementController::TickLookInput(const FInputActionValue& InValue)
 {
-	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 
-	// ...
+}
+
+void UHH_PlayerMovementController::TickSneakLookInput(const FInputActionValue& InValue)
+{
+}
+
+void UHH_PlayerMovementController::TickRunInput(const FInputActionValue& InValue)
+{
+}
+
+void UHH_PlayerMovementController::TickCrouchInput(const FInputActionValue& InValue)
+{
+}
+
+void UHH_PlayerMovementController::TickJumpInput(const FInputActionValue& InValue)
+{
+}
+
+void UHH_PlayerMovementController::TickLeanInput(const FInputActionValue& InValue)
+{
+}
+
+void UHH_PlayerMovementController::PossessedPawnChanged(APawn* OldPawn, APawn* NewPawn)
+{
+	Super::PossessedPawnChanged(OldPawn, NewPawn);
+}
+
+void UHH_PlayerMovementController::NewPawnAssigned(APawn* NewPawn)
+{
+	Super::NewPawnAssigned(NewPawn);
+}
+
+bool UHH_PlayerMovementController::SetupEnhancedInputComponent(TObjectPtr<UEnhancedInputComponent> InEnhancedInputComponent)
+{
+	bool bSetupSucceeded = Super::SetupEnhancedInputComponent(InEnhancedInputComponent);
+	if (!IsValid(InEnhancedInputComponent)) return false;
+
+	// Moving
+	// EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &ThisClass::TickMovementInput);
+
+	return bSetupSucceeded;
 }

@@ -4,12 +4,12 @@
 
 #include "CoreMinimal.h"
 #include "Components/ControllerComponent.h"
-#include "HH_ControllerComponentBase.generated.h"
+#include "HH_ControllerComponent.generated.h"
 
 class UEnhancedInputComponent;
 
-UCLASS(BlueprintType, Blueprintable, ClassGroup=(Custom), meta=(BlueprintSpawnableComponent))
-class HH_CORE_API UHH_ControllerComponentBase : public UControllerComponent
+UCLASS(BlueprintType, ClassGroup=(Custom), meta=(BlueprintSpawnableComponent))
+class HH_CORE_API UHH_ControllerComponent : public UControllerComponent
 {
 	GENERATED_BODY()
 
@@ -27,12 +27,11 @@ private:
 
 public:
 
-	UHH_ControllerComponentBase(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());
+	UHH_ControllerComponent(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());
 
 	//~ Begin UActorComponent interface
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
-	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 	//~ End UActorComponent interface
 
 	//~ Begin UControllerComponent interface

@@ -1,16 +1,17 @@
 ﻿// Copyright Meteor Games. All Rights Reserved.
 
-#include "Control/HH_ControllerComponentBase.h"
+#include "Control/HH_ControllerComponent.h"
 #include "EnhancedInputComponent.h"
 
-UHH_ControllerComponentBase::UHH_ControllerComponentBase()
+UHH_ControllerComponent::UHH_ControllerComponent(const FObjectInitializer& ObjectInitializer)
+	: Super(ObjectInitializer)
 {
-	bAutoActivate = true;
-	PrimaryComponentTick.bCanEverTick = true;
-	PrimaryComponentTick.TickGroup = TG_PrePhysics;
+	PrimaryComponentTick.bStartWithTickEnabled = false;
+	PrimaryComponentTick.bCanEverTick = false;
+	// PrimaryComponentTick.TickGroup = TG_PrePhysics;
 }
 
-void UHH_ControllerComponentBase::BeginPlay()
+void UHH_ControllerComponent::BeginPlay()
 {
 	Super::BeginPlay();
 
@@ -20,7 +21,7 @@ void UHH_ControllerComponentBase::BeginPlay()
 	HandlePossessedPawnChangedSignalBinding();
 	HandleNewPawnSignalBinding();
 }
-void UHH_ControllerComponentBase::EndPlay(const EEndPlayReason::Type EndPlayReason)
+void UHH_ControllerComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
 	if (AController* Controller = GetControllerChecked<AController>())
 	{
@@ -28,16 +29,10 @@ void UHH_ControllerComponentBase::EndPlay(const EEndPlayReason::Type EndPlayReas
 		Controller->GetOnNewPawnNotifier().Remove(NewPawnHandle);
 	}
 
-	Super::EndPlay(EndPlayReason)
+	Super::EndPlay(EndPlayReason);
 }
 
-void UHH_ControllerComponentBase::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
-{
-	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
-
-}
-
-void UHH_ControllerComponentBase::OnRegister()
+void UHH_ControllerComponent::OnRegister()
 {
 	Super::OnRegister();
 
@@ -45,13 +40,13 @@ void UHH_ControllerComponentBase::OnRegister()
 	HandleNewPawnSignalBinding();
 }
 
-void UHH_ControllerComponentBase::ReceivedPlayer()
+void UHH_ControllerComponent::ReceivedPlayer()
 {
 	HandlePossessedPawnChangedSignalBinding();
 	HandleNewPawnSignalBinding();
 }
 
-void UHH_ControllerComponentBase::PlayerTick(float DeltaTime)
+void UHH_ControllerComponent::PlayerTick(float DeltaTime)
 {
 	// PreProcessPlayerInput
 	Super::PlayerTick(DeltaTime);
@@ -59,7 +54,7 @@ void UHH_ControllerComponentBase::PlayerTick(float DeltaTime)
 }
 
 
-void UHH_ControllerComponentBase::HandlePossessedPawnChangedSignalBinding()
+void UHH_ControllerComponent::HandlePossessedPawnChangedSignalBinding()
 {
 	AController* Controller = GetControllerChecked<AController>();
 	if (!ensureAlways(IsValid(Controller))) return;
@@ -68,28 +63,21 @@ void UHH_ControllerComponentBase::HandlePossessedPawnChangedSignalBinding()
 	Controller->OnPossessedPawnChanged.AddUniqueDynamic(this, &ThisClass::OnPossessedPawnChanged);
 }
 
-void UHH_ControllerComponentBase::OnPossessedPawnChanged(APawn* OldPawn, APawn* NewPawn)
+void UHH_ControllerComponent::OnPossessedPawnChanged(APawn* OldPawn, APawn* NewPawn)
 {
 	PossessedPawnChanged(OldPawn, NewPawn);
 
 	ReceivePossessedPawnChanged(OldPawn, NewPawn);
 }
 
-void UHH_ControllerComponentBase::PossessedPawnChanged(APawn* OldPawn, APawn* NewPawn)
+void UHH_ControllerComponent::PossessedPawnChanged(APawn* OldPawn, APawn* NewPawn)
 {
-	PropulsionBrain = nullptr;
 	PossessedPawn = NewPawn;
-
-	if (!IsValid(PossessedPawn)) return;
-	PropulsionBrain = PossessedPawn->FindComponentByClass<USGSM_PropulsionBrain>();
-	
-	if (!IsValid(PropulsionBrain)) return;
-	PropulsionBrain->SetIdleBoostMode(IdleBoostMode);
 	
 	if (!ensureAlwaysMsgf(SetupControllerInput(), TEXT("InputSetup for %s could not be completed."), *GetNameSafe(GetOwner()))) return;
 }
 
-void UHH_ControllerComponentBase::HandleNewPawnSignalBinding()
+void UHH_ControllerComponent::HandleNewPawnSignalBinding()
 {
 	AController* Controller = GetControllerChecked<AController>();
 	if (!ensureAlways(IsValid(Controller))) return;
@@ -98,29 +86,29 @@ void UHH_ControllerComponentBase::HandleNewPawnSignalBinding()
 	NewPawnHandle = Controller->GetOnNewPawnNotifier().AddUObject(this, &ThisClass::OnNewPawnAssigned);
 }
 
-void UHH_ControllerComponentBase::OnNewPawnAssigned(APawn* NewPawn)
+void UHH_ControllerComponent::OnNewPawnAssigned(APawn* NewPawn)
 {
 	NewPawnAssigned(NewPawn);
 
 	ReceiveNewPawnAssigned(NewPawn);
 }
 
-bool UHH_ControllerComponentBase::SetupInputComponent(TObjectPtr<UInputComponent> InInputComponent)
+bool UHH_ControllerComponent::SetupInputComponent(TObjectPtr<UInputComponent> InInputComponent)
 {
 	return IsValid(InInputComponent);
 }
 
-bool UHH_ControllerComponentBase::SetupEnhancedInputComponent(TObjectPtr<UEnhancedInputComponent> InEnhancedInputComponent)
+bool UHH_ControllerComponent::SetupEnhancedInputComponent(TObjectPtr<UEnhancedInputComponent> InEnhancedInputComponent)
 {
 	return IsValid(InEnhancedInputComponent);
 }
 
-bool UHH_ControllerComponentBase::SetupNonPlayerControllerInput()
+bool UHH_ControllerComponent::SetupNonPlayerControllerInput()
 {
 	return true;
 }
 
-bool UHH_ControllerComponentBase::SetupControllerInput()
+bool UHH_ControllerComponent::SetupControllerInput()
 {
 	const AController* Controller = GetControllerChecked<AController>();
 
