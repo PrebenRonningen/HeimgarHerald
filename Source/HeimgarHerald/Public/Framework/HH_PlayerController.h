@@ -17,7 +17,7 @@ protected:
 
 	/** Input Mapping Contexts */
 	UPROPERTY(EditAnywhere, Category="Input|Input Mappings")
-	TArray<UInputMappingContext*> DefaultMappingContexts;
+	TObjectPtr<UInputMappingContext> DefaultMappingContexts;
 
 public:
 

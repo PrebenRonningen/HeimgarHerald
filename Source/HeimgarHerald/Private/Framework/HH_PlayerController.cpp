@@ -73,8 +73,7 @@ void AHH_PlayerController::SetupInputComponent()
 	UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(LocalPlayer);
 	if (!IsValid(Subsystem)) return;
 
-	for (UInputMappingContext* MappingContext : DefaultMappingContexts)
-	{
-		Subsystem->AddMappingContext(MappingContext, 0);
-	}
+	if (!IsValid(DefaultMappingContexts)) return;
+
+	Subsystem->AddMappingContext(DefaultMappingContexts, 0);
 }

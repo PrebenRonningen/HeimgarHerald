@@ -596,6 +596,10 @@
 		{
 			"Name": "PCGPrimitives_MeshPartitionInterop",
 			"Enabled": true
+		},
+		{
+			"Name": "MyStuff",
+			"Enabled": false
 		}
 	],
 	"TargetPlatforms": [
