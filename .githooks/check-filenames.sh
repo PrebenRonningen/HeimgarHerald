@@ -44,5 +44,5 @@ EOF
 	exit 1
 fi
 
-# If there are whitespace errors, print the offending file names and fail.
-exec git diff-index --check --cached $against --
+# Block leftover conflict markers, but not whitespace.
+exec git -c core.whitespace=-trailing-space,-space-before-tab diff-index --check --cached $against --

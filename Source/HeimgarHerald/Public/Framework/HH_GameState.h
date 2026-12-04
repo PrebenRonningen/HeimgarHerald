@@ -29,5 +29,4 @@ protected:
 	//~ Begin AGameState interface
 	virtual void HandleMatchHasStarted() override;
 	//~ Begin AGameState interface
-}
-;
+};

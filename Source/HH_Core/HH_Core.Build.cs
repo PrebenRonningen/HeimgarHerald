@@ -6,22 +6,21 @@ public class HH_Core : ModuleRules
 	{
 		PCHUsage = ModuleRules.PCHUsageMode.UseExplicitOrSharedPCHs;
 
-		PublicDependencyModuleNames.AddRange(
-			new string[]
-			{
-				"Core",
-				"CoreUObject",
-				"Engine",
-				"Slate",
-				"SlateCore"
-			}
-		);
+		PublicDependencyModuleNames.AddRange(new string[]
+		{
+			"Core",
+			"CoreUObject",
+			"Engine",
+			"EnhancedInput",
+			"GameplayTags",
+            "InputCore",
+			"Slate",
+			"SlateCore"
+		});
 
-		PrivateDependencyModuleNames.AddRange(
-			new string[]
-			{
-			}
-		);
+		PrivateDependencyModuleNames.AddRange(new string[]
+		{
+		});
 
 		if (Target.Type == TargetType.Editor)
 		{
