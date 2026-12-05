@@ -449,10 +449,6 @@
 			"Enabled": true
 		},
 		{
-			"Name": "Fab",
-			"Enabled": false
-		},
-		{
 			"Name": "GeoReferencing",
 			"Enabled": true
 		},
