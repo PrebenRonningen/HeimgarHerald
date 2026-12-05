@@ -119,7 +119,6 @@ void UHH_PlayerMovementController::EndJumpInput(const FInputActionValue& InValue
 	PossessedCharacter->EndJump();
 }
 
-
 void UHH_PlayerMovementController::PossessedPawnChanged(APawn* OldPawn, APawn* NewPawn)
 {
 	Super::PossessedPawnChanged(OldPawn, NewPawn);
@@ -155,12 +154,12 @@ bool UHH_PlayerMovementController::SetupEnhancedInputComponent(TObjectPtr<UEnhan
 	InEnhancedInputComponent->BindAction(RunAction, ETriggerEvent::Completed, this, &UHH_PlayerMovementController::EndRunInput);
 
 	// Jumping
-	InEnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Started, this, &UHH_PlayerMovementController::TickCrouchInput);
-	InEnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Completed, this, &UHH_PlayerMovementController::EndCrouchInput);
+	InEnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Started, this, &UHH_PlayerMovementController::TickJumpInput);
+	InEnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Completed, this, &UHH_PlayerMovementController::EndJumpInput);
 
 	// Crouch
-	InEnhancedInputComponent->BindAction(CrouchAction, ETriggerEvent::Started, this, &UHH_PlayerMovementController::TickJumpInput);
-	InEnhancedInputComponent->BindAction(CrouchAction, ETriggerEvent::Completed, this, &UHH_PlayerMovementController::EndJumpInput);
+	InEnhancedInputComponent->BindAction(CrouchAction, ETriggerEvent::Started, this, &UHH_PlayerMovementController::TickCrouchInput);
+	InEnhancedInputComponent->BindAction(CrouchAction, ETriggerEvent::Completed, this, &UHH_PlayerMovementController::EndCrouchInput );
 
 	return bSetupSucceeded;
 }
