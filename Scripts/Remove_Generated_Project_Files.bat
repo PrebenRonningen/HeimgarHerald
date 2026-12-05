@@ -3,6 +3,16 @@
 
 setlocal enabledelayedexpansion
 
+REM === Run from the project root: this script's folder, or the one above ===
+set "ROOT=%~dp0"
+if not exist "%ROOT%*.uproject" for %%I in ("%~dp0..") do set "ROOT=%%~fI\"
+if not exist "%ROOT%*.uproject" (
+    echo ERROR: No .uproject found in this script's folder or the one above it.
+    pause
+    exit /b 1
+)
+cd /d "%ROOT%" || (pause & exit /b 1)
+
 echo Cleaning up project folders...
 
 REM === Remove the .vs folder ===
@@ -63,48 +73,6 @@ if exist "Build" (
         echo Cleaned Build folder (kept .png, .ico and .bat files, removed empty dirs)
     )
 )
-
-REM  REM === Remove Saved folder except Screenshots, Cooked, and Config ===
-REM  if exist "Saved" (
-REM      set "deleteSaved=1"
-REM      if exist "Saved\Screenshots" (
-REM          set "deleteSaved=0"
-REM      )
-REM      if exist "Saved\Cooked" (
-REM          set "deleteSaved=0"
-REM      )
-REM      if exist "Saved\Config" (
-REM          set "deleteSaved=0"
-REM      )
-REM      if "!deleteSaved!"=="1" (
-REM          rmdir /s /q "Saved"
-REM          echo Removed Saved folder
-REM      ) else (
-REM          for /d %%d in ("Saved\*") do (
-REM              set "folder=%%~nxd"
-REM              if /I not "!folder!"=="Screenshots" (
-REM                  if /I not "!folder!"=="Cooked" (
-REM                      if /I not "!folder!"=="Config" (
-REM                          rmdir /s /q "%%d"
-REM                          echo Removed Saved\%%~nxd
-REM                      )
-REM                  )
-REM              )
-REM          )
-REM          for %%f in ("Saved\*") do (
-REM              if /I not "%%~nxf"=="Screenshots" (
-REM                  if /I not "%%~nxf"=="Cooked" (
-REM                      if /I not "%%~nxf"=="Config" (
-REM                          if /I not "%%~nxf"=="Collections" (
-REM                             del "%%f" >nul 2>&1
-REM                         )
-REM                     )
-REM                 )
-REM             )
-REM             echo Cleaned Saved folder (kept Screenshots, Cooked, and Config)
-REM         )
-REM      )
-REM  )
 
 REM === Remove Plugins\*\Binaries except Binaries\ThirdParty ===
 for /d %%d in ("Plugins\*") do (
