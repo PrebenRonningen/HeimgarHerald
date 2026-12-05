@@ -1,1 +1,2 @@
 .githooks/** text eol=lf
+Plugins/EnvironmentsPack/Content/LogCabin/Audio/S_Snowstorm.uasset filter=lfs diff=lfs merge=lfs -text
