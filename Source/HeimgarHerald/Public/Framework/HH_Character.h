@@ -14,14 +14,16 @@ class HH_API AHH_Character : public ACharacter
 {
 	GENERATED_BODY()
 
-	/** Pawn mesh: first person view (arms; seen only by self) */
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components", meta = (AllowPrivateAccess = "true"))
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components")
 	USkeletalMeshComponent* FirstPersonMesh;
 
 	/** First person camera */
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components", meta = (AllowPrivateAccess = "true"))
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components")
 	UCameraComponent* FirstPersonCameraComponent;
-	
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Components")
+	FName HeadSocketName = FName(TEXT("head"));
+
 public:
 
 	AHH_Character(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());

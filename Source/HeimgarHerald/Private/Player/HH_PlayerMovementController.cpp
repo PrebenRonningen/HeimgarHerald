@@ -5,8 +5,10 @@
 #include "EnhancedInputSubsystems.h"
 #include "EnhancedInputComponent.h"
 #include "Framework/HH_Character.h"
+#include "HeimgarHeraldLogs.h"
 
 #include "InputAction.h"
+#include "InterchangeResult.h"
 
 UHH_PlayerMovementController::UHH_PlayerMovementController()
 {
@@ -29,7 +31,7 @@ void UHH_PlayerMovementController::TickMoveInput(const FInputActionValue& InValu
 
 void UHH_PlayerMovementController::TickLookInput(const FInputActionValue& InValue)
 {
-	FVector2D LookAxisVector = InValue.Get<FVector2D>();
+	const FVector2D LookAxisVector = InValue.Get<FVector2D>();
 
 	AHH_Character* PossessedCharacter = Cast<AHH_Character>(PossessedPawn);
 	if (!IsValid(PossessedCharacter)) return;
@@ -39,7 +41,7 @@ void UHH_PlayerMovementController::TickLookInput(const FInputActionValue& InValu
 
 void UHH_PlayerMovementController::TickLeanInput(const FInputActionValue& InValue)
 {
-	FVector2D Value = InValue.Get<FVector2D>();
+	const FVector2D Value = InValue.Get<FVector2D>();
 
 	AHH_Character* PossessedCharacter = Cast<AHH_Character>(PossessedPawn);
 	if (!IsValid(PossessedCharacter)) return;
@@ -49,7 +51,7 @@ void UHH_PlayerMovementController::TickLeanInput(const FInputActionValue& InValu
 
 void UHH_PlayerMovementController::TickSneakInput(const FInputActionValue& InValue)
 {
-	float Value = InValue.Get<float>();
+	const float Value = InValue.Get<float>();
 
 	AHH_Character* PossessedCharacter = Cast<AHH_Character>(PossessedPawn);
 	if (!IsValid(PossessedCharacter)) return;
@@ -67,7 +69,7 @@ void UHH_PlayerMovementController::EndSneakInput(const FInputActionValue& InValu
 
 void UHH_PlayerMovementController::TickRunInput(const FInputActionValue& InValue)
 {
-	float Value = InValue.Get<float>();
+	const float Value = InValue.Get<float>();
 
 	AHH_Character* PossessedCharacter = Cast<AHH_Character>(PossessedPawn);
 	if (!IsValid(PossessedCharacter)) return;
@@ -85,16 +87,23 @@ void UHH_PlayerMovementController::EndRunInput(const FInputActionValue& InValue)
 
 void UHH_PlayerMovementController::TickCrouchInput(const FInputActionValue& InValue)
 {
-	float Value = InValue.Get<float>();
+	UE_CLOG(InValue.IsNonZero(), LogHH, Warning, TEXT("Tick Crouch Input Value != 0, %.2f"), InValue.Get<float>());
+	if (!InValue.IsNonZero()) return;
+
+	const float Value = InValue.Get<float>();
 
 	AHH_Character* PossessedCharacter = Cast<AHH_Character>(PossessedPawn);
 	if (!IsValid(PossessedCharacter)) return;
-	
+
 	PossessedCharacter->TickCrouch(Value);
 }
 
 void UHH_PlayerMovementController::EndCrouchInput(const FInputActionValue& InValue)
 {
+	UE_CLOG(InValue.IsNonZero(), LogHH, Warning, TEXT("End Crouch Input Value != 0, %.2f"), InValue.Get<float>());
+
+	if (InValue.IsNonZero()) return;
+
 	AHH_Character* PossessedCharacter = Cast<AHH_Character>(PossessedPawn);
 	if (!IsValid(PossessedCharacter)) return;
 	
@@ -143,23 +152,23 @@ bool UHH_PlayerMovementController::SetupEnhancedInputComponent(TObjectPtr<UEnhan
 	InEnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &UHH_PlayerMovementController::TickLookInput);
 
 	// Lean
-	InEnhancedInputComponent->BindAction(LeanAction, ETriggerEvent::Started, this, &UHH_PlayerMovementController::TickLeanInput);
+	InEnhancedInputComponent->BindAction(LeanAction, ETriggerEvent::Triggered, this, &UHH_PlayerMovementController::TickLeanInput);
 
 	// Sneak
-	InEnhancedInputComponent->BindAction(SneakAction, ETriggerEvent::Started, this, &UHH_PlayerMovementController::TickSneakInput);
+	InEnhancedInputComponent->BindAction(SneakAction, ETriggerEvent::Triggered, this, &UHH_PlayerMovementController::TickSneakInput);
 	InEnhancedInputComponent->BindAction(SneakAction, ETriggerEvent::Completed, this, &UHH_PlayerMovementController::EndSneakInput);
 
 	// Run
-	InEnhancedInputComponent->BindAction(RunAction, ETriggerEvent::Started, this, &UHH_PlayerMovementController::TickRunInput);
+	InEnhancedInputComponent->BindAction(RunAction, ETriggerEvent::Triggered, this, &UHH_PlayerMovementController::TickRunInput);
 	InEnhancedInputComponent->BindAction(RunAction, ETriggerEvent::Completed, this, &UHH_PlayerMovementController::EndRunInput);
 
 	// Jumping
-	InEnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Started, this, &UHH_PlayerMovementController::TickJumpInput);
+	InEnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Triggered, this, &UHH_PlayerMovementController::TickJumpInput);
 	InEnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Completed, this, &UHH_PlayerMovementController::EndJumpInput);
 
 	// Crouch
-	InEnhancedInputComponent->BindAction(CrouchAction, ETriggerEvent::Started, this, &UHH_PlayerMovementController::TickCrouchInput);
-	InEnhancedInputComponent->BindAction(CrouchAction, ETriggerEvent::Completed, this, &UHH_PlayerMovementController::EndCrouchInput );
+	InEnhancedInputComponent->BindAction(CrouchAction, ETriggerEvent::Triggered, this, &UHH_PlayerMovementController::TickCrouchInput);
+	InEnhancedInputComponent->BindAction(CrouchAction, ETriggerEvent::Completed, this, &UHH_PlayerMovementController::EndCrouchInput);
 
 	return bSetupSucceeded;
 }

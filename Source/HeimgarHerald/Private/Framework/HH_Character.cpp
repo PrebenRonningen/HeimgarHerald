@@ -2,30 +2,37 @@
 
 #include "Framework/HH_Character.h"
 
-#include "Components/GameFrameworkComponentManager.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/GameFrameworkComponentManager.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "ShaderPrintParameters.h"
 
 // Lifted from First PErson Template
 AHH_Character::AHH_Character(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)
 {
-	// Set size for collision capsule
-	GetCapsuleComponent()->InitCapsuleSize(55.f, 96.0f);
+	UCapsuleComponent* CharacterCapsuleComponent = GetCapsuleComponent();
+	if (!ensure(IsValid(CharacterCapsuleComponent))) return;
 
-	// Create the first person mesh that will be viewed only by this character's owner
+	CharacterCapsuleComponent->InitCapsuleSize(55.f, 96.0f);
+
 	FirstPersonMesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("First Person Mesh"));
+
+	if(!ensure(IsValid(FirstPersonMesh))) return;
 
 	FirstPersonMesh->SetupAttachment(GetMesh());
 	FirstPersonMesh->SetOnlyOwnerSee(true);
 	FirstPersonMesh->FirstPersonPrimitiveType = EFirstPersonPrimitiveType::FirstPerson;
-	FirstPersonMesh->SetCollisionProfileName(FName("NoCollision"));
-	
-	// Create the Camera Component	
+	FirstPersonMesh->SetCollisionProfileName(FName(TEXT("NoCollision")));
+
 	FirstPersonCameraComponent = CreateDefaultSubobject<UCameraComponent>(TEXT("First Person Camera"));
-	FirstPersonCameraComponent->SetupAttachment(FirstPersonMesh, FName("head"));
+	if(!ensure(IsValid(FirstPersonCameraComponent))) return;
+
+	if (!ensure(FirstPersonMesh->DoesSocketExist(HeadSocketName))) return;
+	
+	FirstPersonCameraComponent->SetupAttachment(FirstPersonMesh, HeadSocketName);
 	FirstPersonCameraComponent->SetRelativeLocationAndRotation(FVector(12.628817, 13.543427, 0), FRotator(0.0f, 90.0f, -90.0f));
 	FirstPersonCameraComponent->bUsePawnControlRotation = true;
 	FirstPersonCameraComponent->bEnableFirstPersonFieldOfView = true;
@@ -33,15 +40,20 @@ AHH_Character::AHH_Character(const FObjectInitializer& ObjectInitializer)
 	FirstPersonCameraComponent->FirstPersonFieldOfView = 70.0f;
 	FirstPersonCameraComponent->FirstPersonScale = 0.6f;
 
-	// configure the character comps
-	GetMesh()->SetOwnerNoSee(true);
-	GetMesh()->FirstPersonPrimitiveType = EFirstPersonPrimitiveType::WorldSpaceRepresentation;
+	USkeletalMeshComponent* SkeletalMeshComponent = GetMesh();
+	if(!ensure(IsValid(SkeletalMeshComponent))) return;
+	
+	SkeletalMeshComponent->SetOwnerNoSee(true);
+	SkeletalMeshComponent->FirstPersonPrimitiveType = EFirstPersonPrimitiveType::WorldSpaceRepresentation;
 
-	GetCapsuleComponent()->SetCapsuleSize(34.0f, 96.0f);
+	CharacterCapsuleComponent->SetCapsuleSize(34.0f, 96.0f);
 
-	// Configure character movement
-	GetCharacterMovement()->BrakingDecelerationFalling = 1500.0f;
-	GetCharacterMovement()->AirControl = 0.5f;
+	UCharacterMovementComponent* CharacterMovementComponent = GetCharacterMovement();
+	if(!ensure(IsValid(CharacterMovementComponent))) return;
+
+	CharacterMovementComponent->AirControl = 0.5f;
+	CharacterMovementComponent->BrakingDecelerationFalling = 1500.0f;
+	CharacterMovementComponent->bCrouchMaintainsBaseLocation = true;
 }
 
 void AHH_Character::PreInitializeComponents()
@@ -115,6 +127,12 @@ void AHH_Character::EndRun()
 
 void AHH_Character::TickCrouch(double InValue)
 {
+	if (!CanCrouch()) return;
+
+	UCharacterMovementComponent* CharacterMovementComponent = GetCharacterMovement();
+	if (!ensure(IsValid(CharacterMovementComponent))) return;
+	CharacterMovementComponent->Crouch();
+
 	Crouch();
 }
 
@@ -125,12 +143,10 @@ void AHH_Character::EndCrouch()
 
 void AHH_Character::TickJump()
 {
-	// pass Jump to the character
 	Jump();
 }
 
 void AHH_Character::EndJump()
 {
-	// pass StopJumping to the character
 	StopJumping();
 }
