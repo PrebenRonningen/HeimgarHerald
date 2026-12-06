@@ -16,5 +16,3 @@ void FHH_UtilsModule::ShutdownModule()
 #undef LOCTEXT_NAMESPACE
 
 IMPLEMENT_MODULE(FHH_UtilsModule, HH_Utils)
-
-DEFINE_LOG_CATEGORY(LogHHUtils);
