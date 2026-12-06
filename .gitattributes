@@ -1,2 +1,11 @@
 .githooks/** text eol=lf
 Plugins/EnvironmentsPack/Content/LogCabin/Audio/S_Snowstorm.uasset filter=lfs diff=lfs merge=lfs -text
+Plugins/EnvironmentsPack/Content/StonePineForest/Maps/GooseLand_Map.umap filter=lfs diff=lfs merge=lfs -text
+Plugins/EnvironmentsPack/Content/StonePineForest/Maps/Mountains_Map.umap filter=lfs diff=lfs merge=lfs -text
+Plugins/EnvironmentsPack/Content/StonePineForest/Maps/Traditional_Map.umap filter=lfs diff=lfs merge=lfs -text
+Plugins/EnvironmentsPack/Content/StonePineForest/Maps/Mountains_Map_LevelDesign.umap filter=lfs diff=lfs merge=lfs -text
+Plugins/EnvironmentsPack/Content/Village/Maps/Village.umap filter=lfs diff=lfs merge=lfs -text
+Plugins/EnvironmentsPack/Content/Village/Maps/Village_BuiltData.uasset filter=lfs diff=lfs merge=lfs -text
+Plugins/EnvironmentsPack/Content/Village/Maps/Village_Overview_BuiltData.uasset filter=lfs diff=lfs merge=lfs -text
+Plugins/EnvironmentsPack/Content/Village/Maps/Village_SummerNightExample_BuiltData.uasset filter=lfs diff=lfs merge=lfs -text
+Plugins/EnvironmentsPack/Content/Village/Textures/T_LandscapeMeadow_Norm.uasset filter=lfs diff=lfs merge=lfs -text
