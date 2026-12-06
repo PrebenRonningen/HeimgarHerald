@@ -20,7 +20,7 @@ AHH_Character::AHH_Character(const FObjectInitializer& ObjectInitializer)
 
 	FirstPersonMesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("First Person Mesh"));
 
-	if(!ensure(IsValid(FirstPersonMesh))) return;
+	if (!ensure(IsValid(FirstPersonMesh))) return;
 
 	FirstPersonMesh->SetupAttachment(GetMesh());
 	FirstPersonMesh->SetOnlyOwnerSee(true);
@@ -28,28 +28,28 @@ AHH_Character::AHH_Character(const FObjectInitializer& ObjectInitializer)
 	FirstPersonMesh->SetCollisionProfileName(FName(TEXT("NoCollision")));
 
 	FirstPersonCameraComponent = CreateDefaultSubobject<UCameraComponent>(TEXT("First Person Camera"));
-	if(!ensure(IsValid(FirstPersonCameraComponent))) return;
+	if (!ensure(IsValid(FirstPersonCameraComponent))) return;
 
-	if (!ensure(FirstPersonMesh->DoesSocketExist(HeadSocketName))) return;
-	
+	if (ensure(FirstPersonMesh->DoesSocketExist(HeadSocketName))) return;
+
 	FirstPersonCameraComponent->SetupAttachment(FirstPersonMesh, HeadSocketName);
-	FirstPersonCameraComponent->SetRelativeLocationAndRotation(FVector(12.628817, 13.543427, 0), FRotator(0.0f, 90.0f, -90.0f));
+	FirstPersonCameraComponent->SetRelativeLocationAndRotation(FVector(15, 18, 0), FRotator(0.0f, 90.0f, -90.0f));
 	FirstPersonCameraComponent->bUsePawnControlRotation = true;
 	FirstPersonCameraComponent->bEnableFirstPersonFieldOfView = true;
 	FirstPersonCameraComponent->bEnableFirstPersonScale = true;
-	FirstPersonCameraComponent->FirstPersonFieldOfView = 70.0f;
+	FirstPersonCameraComponent->FirstPersonFieldOfView = 80.0f;
 	FirstPersonCameraComponent->FirstPersonScale = 0.6f;
 
 	USkeletalMeshComponent* SkeletalMeshComponent = GetMesh();
-	if(!ensure(IsValid(SkeletalMeshComponent))) return;
-	
+	if (!ensure(IsValid(SkeletalMeshComponent))) return;
+
 	SkeletalMeshComponent->SetOwnerNoSee(true);
 	SkeletalMeshComponent->FirstPersonPrimitiveType = EFirstPersonPrimitiveType::WorldSpaceRepresentation;
 
 	CharacterCapsuleComponent->SetCapsuleSize(34.0f, 96.0f);
 
 	UCharacterMovementComponent* CharacterMovementComponent = GetCharacterMovement();
-	if(!ensure(IsValid(CharacterMovementComponent))) return;
+	if (!ensure(IsValid(CharacterMovementComponent))) return;
 
 	CharacterMovementComponent->AirControl = 0.5f;
 	CharacterMovementComponent->BrakingDecelerationFalling = 1500.0f;

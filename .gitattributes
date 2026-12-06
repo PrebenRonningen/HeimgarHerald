@@ -8,4 +8,3 @@ Plugins/EnvironmentsPack/Content/Village/Maps/Village.umap filter=lfs diff=lfs m
 Plugins/EnvironmentsPack/Content/Village/Maps/Village_BuiltData.uasset filter=lfs diff=lfs merge=lfs -text
 Plugins/EnvironmentsPack/Content/Village/Maps/Village_Overview_BuiltData.uasset filter=lfs diff=lfs merge=lfs -text
 Plugins/EnvironmentsPack/Content/Village/Maps/Village_SummerNightExample_BuiltData.uasset filter=lfs diff=lfs merge=lfs -text
-Plugins/EnvironmentsPack/Content/Village/Textures/T_LandscapeMeadow_Norm.uasset filter=lfs diff=lfs merge=lfs -text
