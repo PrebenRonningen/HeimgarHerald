@@ -4,4 +4,4 @@
 
 #include "Logging/LogMacros.h"
 
-DECLARE_LOG_CATEGORY_EXTERN(LogHHCore, Log, All);
+HH_CORE_API DECLARE_LOG_CATEGORY_EXTERN(LogHHCore, Log, All);

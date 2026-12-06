@@ -12,6 +12,7 @@ public class HH_World : ModuleRules
 
 		PublicDependencyModuleNames.AddRange(new string[]
 		{
+			"HH_Core",
 			"Core",
 			"CoreUObject",
 			"Engine",

@@ -1,0 +1,3 @@
+cd ..
+
+./Scripts/shelve.bat
